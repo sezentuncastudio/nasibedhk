@@ -97,6 +97,10 @@
     color: #ffffff;
   }
   .inner-nav.on-home .menu-wrap { display:none; }
+  .inner-nav.on-dark { color:#ffffff; }
+  .inner-nav.on-dark .menu-dropdown { background:transparent; }
+  .inner-nav.on-dark .menu-btn { color:#ffffff; opacity:0.85; }
+  .inner-nav.on-dark .menu-dropdown a { color:#ffffff; opacity:0.85; }
   .menu-wrap {
     position:absolute; left:32px; top:50%; transform:translateY(-50%);
   }
@@ -107,15 +111,16 @@
   }
   .menu-btn:hover { opacity:1; }
   .menu-dropdown {
-    position:absolute; top:calc(100% + 10px); left:0;
+    position:absolute; top:calc(100% + 10px); left:-32px; min-width:260px;
     display:flex; flex-direction:column; align-items:flex-start;
-    gap:14px; padding:12px 0;
+    gap:14px; padding:14px 24px 16px 32px; z-index:50;
+    background:#ffffff;
     max-height:0; overflow:hidden;
     transition:max-height 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.25s;
     opacity:0; pointer-events:none;
   }
   .menu-dropdown.open {
-    max-height:200px; opacity:1; pointer-events:all;
+    max-height:340px; opacity:1; pointer-events:all;
   }
   .menu-dropdown a {
     font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
@@ -194,7 +199,10 @@
   .detail-left .price { font-size:13.2px; margin:12px 0 2px; }
   .detail-left .price-vat { font-size:8.8px; letter-spacing:0.1em; opacity:0.45; margin-bottom:4px; }
   .detail-left .note { font-size:9.7px; line-height:1.55; opacity:0.48; margin-top:6px; margin-bottom:16px; }
-  .detail-links { display:flex; flex-direction:column; gap:9px; margin-top:28px; margin-bottom:44px; }
+  .detail-links { display:flex; flex-direction:column; gap:9px; margin-top:28px; margin-bottom:30px; }
+  .detail-opts { margin-top:14px; }
+  .detail-left .enquire-cta { width:fit-content; margin-top:12px; }
+  .detail-left .detail-links + .hand-crafted { margin-top:0; }
   .detail-link {
     font-size:10.6px; letter-spacing:0.04em; color:var(--brown);
     text-decoration:underline; text-underline-offset:3px;
@@ -232,6 +240,49 @@
   .detail-img:first-child { aspect-ratio:unset; overflow:hidden; }
   .detail-img:nth-child(2) { aspect-ratio:unset; background:transparent; }
   .detail-img img { width:100%; height:auto; display:block; object-fit:contain; }
+
+  /* ══ COLLECTIONS (split landing) ══ */
+  #page-collections { height:100vh; height:100dvh; overflow:hidden; }
+  .collections-split { display:grid; grid-template-columns:1fr 1fr; height:100%; }
+  .coll-half { position:relative; overflow:hidden; cursor:pointer; background:#3a2a22; outline:none; }
+  .collections-split { gap:0; background:#3a2a22; }
+  .coll-half { margin:0 -0.5px; }
+  .coll-half img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  }
+  .coll-half::after {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(to bottom, rgba(0,0,0,0.14) 0%, rgba(0,0,0,0) 35%, rgba(0,0,0,0.42) 100%);
+  }
+  .coll-label {
+    position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); z-index:2;
+    text-align:center; color:var(--white);
+    font-size:11.4px; letter-spacing:0.28em; text-transform:uppercase;
+  }
+
+  /* ══ BESPOKE / RETAILERS ══ */
+  #page-bespoke, #page-retailers { padding-top:69px; }
+  .bespoke-img { width:min(420px, 80vw); aspect-ratio:4/5; margin:40px auto 50px; overflow:hidden; background:#ece6e0; }
+  .bespoke-img img { width:100%; height:100%; object-fit:cover; display:block; }
+  .text-center h2.big { opacity:0.85; font-size:11.4px; }
+  .text-center .enquire-cta { display:inline-block; margin-top:14px; }
+  .retailer-name { font-size:13.2px; letter-spacing:0.18em; text-transform:uppercase; margin-top:20px; }
+  .about-block + .about-block { margin-top:56px; }
+
+  /* ══ ÇİY COLLECTION ══ */
+  #page-ciy { padding-top:69px; }
+  .ciy-intro { padding-bottom:70px; }
+  .ciy-intro h2 { margin-bottom:10px; opacity:0.85; font-size:11.4px; }
+  .ciy-intro .sub { margin-bottom:34px; opacity:0.8; font-size:10.4px; }
+
+  /* ── variation selectors (detail page) ── */
+  .opts { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:14px; }
+  .opt {
+    font-size:11.4px; line-height:1.5; cursor:pointer; opacity:0.42;
+    border-bottom:0.5px solid transparent; transition:opacity 0.2s;
+  }
+  .opt:hover { opacity:0.8; }
+  .opt.sel { opacity:1; border-bottom-color:currentColor; }
 
   /* ══ ABOUT ══ */
   #page-about { padding-top:69px; flex-direction:column; align-items:center; text-align:center; }
@@ -296,6 +347,26 @@
   .contact-cols { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
   .contact-cols h4 { font-size:8.8px; letter-spacing:0.22em; text-transform:uppercase; opacity:0.55; margin-bottom:12px; }
   .contact-cols a { display:block; font-size:11.4px; color:var(--brown); text-decoration:underline; text-underline-offset:3px; margin-bottom:6px; }
+
+  /* ══ EVENT SIGN-UP ══ */
+  .event-wrap { max-width:560px; margin:0 auto; padding:130px 32px 60px; }
+  .event-wrap h2 { text-align:center; }
+  .event-wrap .event-intro { text-align:center; font-size:14.1px; line-height:1.75; margin-bottom:36px; }
+  .event-wrap .eq-field input { font-size:16px; }
+  .event-interests { grid-column:1/-1; margin:4px 0 18px; }
+  .event-interests > span { display:block; font-size:11.4px; opacity:0.6; margin-bottom:12px; }
+  .event-interests label { display:inline-block; margin:0 6px 8px 0; cursor:pointer; }
+  .event-interests input { position:absolute; opacity:0; }
+  .event-interests i { display:inline-block; font-style:normal; font-size:11.4px; padding:8px 13px; border:0.5px solid rgba(124,105,94,0.35); }
+  .event-interests input:checked + i { background:var(--brown); color:#fff; }
+  .event-interests input:focus-visible + i { outline:1px solid var(--brown); outline-offset:2px; }
+  .event-consent { grid-column:1/-1; font-size:10.6px; line-height:1.6; opacity:0.6; margin:0; }
+  .event-hp { position:absolute; left:-9999px; }
+  #ev-success { display:none; text-align:center; padding:30px 0; }
+  .event-qr { margin:44px 0 0 auto; width:132px; text-align:center; }
+  .event-qr img { width:132px; height:132px; display:block; }
+  .event-qr span { display:block; font-size:10.6px; line-height:1.5; opacity:0.7; margin-top:6px; }
+  @media (max-width:700px) { .event-qr { display:none; } }
 
   /* ══ NEWSLETTER ══ */
   #page-newsletter { padding-top:85px; }
@@ -395,11 +466,18 @@
     /* Nav — logo/menu biraz aşağıda, ortalı hissettirsin */
     .inner-nav { padding:40px 20px; }
     .menu-wrap { left:20px; }
+    .menu-dropdown { left:-20px; padding-left:20px; min-width:220px; }
 
     /* Products grid — single column */
     .products-grid { grid-template-columns:1fr; padding-bottom:48px; }
     .product-card:nth-child(even) .product-name { text-align:left; }
     .product-card:nth-child(even) .product-price { text-align:left; }
+
+    /* Collections landing — stacked halves */
+    .collections-split { grid-template-columns:1fr; grid-template-rows:1fr 1fr; }
+    .coll-half { margin:-0.5px 0; }
+    .coll-label { font-size:10.6px; }
+    .ciy-intro { padding-bottom:44px; }
 
     /* About — tek görsel */
     .text-center { padding:40px 28px; }
@@ -417,7 +495,7 @@
     /* Home wordmark */
     .home-wordmark svg { height:10px; }
     .home-nav { padding-bottom:110px; }
-    .home-nav-links { gap:28px; }
+    .home-nav-links { gap:12px 22px; flex-wrap:wrap; justify-content:center; max-width:340px; }
     .home-nav-links a { font-size:9.5px; }
 
     /* Copyright */
@@ -458,11 +536,14 @@
      HOME
 ════════════════════════════════ -->
 <div id="page-home" class="page active">
-  <div class="bg" id="hero-bg" onclick="nav('products')" style="cursor:pointer;"></div>
+  <div class="bg" id="hero-bg" onclick="nav('collections')" style="cursor:pointer;"></div>
 
   <div class="home-nav">
     <div class="home-nav-links">
-      <a onclick="nav('products')">CURRENT</a>
+      <a onclick="nav('collections')">COLLECTIONS</a>
+      <a onclick="nav('objects')">OBJECTS</a>
+      <a onclick="nav('bespoke')">BESPOKE</a>
+      <a onclick="nav('retailers')">RETAILERS</a>
       <a onclick="nav('about')">ABOUT</a>
       <a onclick="nav('contact')">CONTACT</a>
       <a onclick="openSheet('newsletter')">NEWSLETTER</a>
@@ -471,7 +552,51 @@
 </div>
 
 <!-- ════════════════════════════════
-     ALL PRODUCTS
+     COLLECTIONS (split landing)
+════════════════════════════════ -->
+<div id="page-collections" class="page">
+  <div class="collections-split">
+    <div class="coll-half" role="link" tabindex="0" onclick="nav('ciy')" onkeydown="if(event.key==='Enter')this.click()">
+      <img src="collections-ciy.webp" alt="ÇİY">
+      <div class="coll-label">ÇİY</div>
+    </div>
+    <div class="coll-half" role="link" tabindex="0" onclick="nav('products')" onkeydown="if(event.key==='Enter')this.click()">
+      <img src="grid-link-necklace-ruby.webp" alt="KÖK">
+      <div class="coll-label">KÖK</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     ÇİY — COLLECTION II
+════════════════════════════════ -->
+<div id="page-ciy" class="page">
+  <div class="text-center ciy-intro">
+    <h2>ÇİY</h2>
+    <div class="sub">Collection II</div>
+    <p>Founded in 2025 by Dafne Karkalem, NASIBE began as a way of remembering her mother, Nasibe Çiğşeren. Working closely with artisans in Istanbul’s Grand Bazaar, the house continues to explore wood as a material within fine jewellery.</p>
+    <p>For its second collection, NASIBE presents ÇİY.</p>
+    <p>Named after the Turkish word for dew, ÇİY takes its name from Çiğşeren, the name Nasibe was known by. Dew disappears and returns in another form, as part of a continuous natural cycle.</p>
+    <p>Sculpted in rosewood, the organic forms meet 18-karat gold and diamonds. The collection gathers acorns, pebbles, puddles of dew and eggs into a landscape of its own.</p>
+    <p>Diamonds rest upon the wooden forms like dew.</p>
+  </div>
+  <div class="products-grid" id="ciy-grid"><!-- populated by JS --></div>
+</div>
+
+<!-- ════════════════════════════════
+     OBJECTS — THE MOIRÉE
+════════════════════════════════ -->
+<div id="page-objects" class="page">
+  <div class="text-center ciy-intro">
+    <h2>Objects</h2>
+    <div class="sub">The Moiree</div>
+    <p>The Moiree is a limited drop of individually handcrafted bags, made using handwoven moiré silk from Gaziantep, Turkey. Each piece is part of a one-time edition that will not be reproduced.</p>
+  </div>
+  <div class="products-grid" id="objects-grid"><!-- populated by JS --></div>
+</div>
+
+<!-- ════════════════════════════════
+     ALL PRODUCTS — COLLECTION I
 ════════════════════════════════ -->
 <div id="page-products" class="page">
   <div class="products-grid">
@@ -551,23 +676,81 @@
 <div id="page-about" class="page">
 
   <div style="padding-top:30px;">
-    <div class="about-portrait"><img src="about-family.gif" alt="Nasibe Family"></div>
+    <div class="about-portrait"><img src="about-family.gif" alt="NASIBE"></div>
   </div>
 
   <div class="text-center">
-    <h2>About</h2>
-    <p>NASIBE DHK was founded in 2025 by Dafne Karkalem. Rooted in Istanbul and Athens, she is now based in Istanbul. NASIBE DHK began as a remembrance of her mother, Nasibe Çiğseren. She approaches jewelry as intimate and lasting. It is a way of continuing a story through raw materials and creation.</p>
-    <p>NASIBE DHK became a way to give form to memory, to create the pieces she imagined through the bond between herself and her mother. Nasibe Çiğseren was a woman of limitless spirit who lived fully and inspired those around her. Her qualities continue to inspire and shape distinctive designs.</p>
-    <p>The sculptural designs combine rawness, gravity, and elegance, shaped from organic materials, precious metals, and natural gemstones. A single piece passes through many hands before it is complete, with artisanal craftsmanship in Istanbul's Grand Bazaar.</p>
-    <p>Together, they form an idea of remembering while also continuing. All NASIBE DHK pieces are individually handmade.</p>
+    <div class="about-block">
+      <h2>About NASIBE</h2>
+      <p>NASIBE is an independent fine jewellery brand founded in Istanbul in 2025 by Dafne Karkalem. Named after her mother, NASIBE began as a way of remembering her.</p>
+      <p>Working primarily with rosewood, NASIBE explores the use of wood alongside gold and precious stones within fine jewellery. Designed and handcrafted in Istanbul, NASIBE pieces are produced in limited numbers.</p>
+    </div>
+    <div class="about-block">
+      <h2>About Dafne</h2>
+      <p>Born and raised in Istanbul, Dafne Karkalem comes from a family with roots in Türkiye and Greece. She studied fine arts and design before founding NASIBE. Her interest in creating began at an early age, ranging from painting and drawing to jewellery and objects.</p>
+      <p>Dafne has always been drawn to timelessness. To her, an object’s value lies not only in its material but also in what it holds for the person who owns it. A memory, a feeling or a reminder of someone. Through her work, she explores the possibility of giving something intangible a physical form.</p>
+    </div>
+    <div class="about-block">
+      <h2>Our Craftsmanship</h2>
+      <p>Each NASIBE piece is made in close collaboration with artisans in Istanbul’s Grand Bazaar. The rosewood is carved and finished by hand, with the goldwork and stone setting carried out by artisans specialising in their respective crafts.</p>
+      <p>Dafne works closely with the artisans throughout the development of each piece. The natural variations in the colour and grain of the wood make each piece slightly different from another.</p>
+    </div>
   </div>
 
   <div class="split-pair">
-    <div class="split-half"><img src="about-split-1.webp" alt="Nasibe"></div>
-    <div class="split-half"><img src="about-split-2.webp" alt="Nasibe"></div>
+    <div class="split-half"><img src="about-split-1.webp" alt="NASIBE"></div>
+    <div class="split-half"><img src="about-split-2.webp" alt="NASIBE"></div>
   </div>
 
 </div>
+
+<!-- ════════════════════════════════
+     BESPOKE
+════════════════════════════════ -->
+<div id="page-bespoke" class="page">
+  <div class="bespoke-img"><img src="ciy-diamond-acorn-earrings-3.webp" alt="NASIBE Bespoke"></div>
+  <div class="text-center" style="padding-top:0;">
+    <h2 class="big">Bespoke</h2>
+    <p>NASIBE offers a bespoke service for those wishing to create a piece of their own. Whether a variation of an existing NASIBE design or an entirely new piece, each commission is developed individually with Dafne.</p>
+    <h2 class="big" style="margin-top:44px;">The Process</h2>
+    <p>The process begins with a private consultation with Dafne, discussing initial ideas, materials and personal preferences. From the first sketches to the selection of materials, each piece is developed in conversation with the client and handcrafted by our artisans in Istanbul’s Grand Bazaar. The time required to create a bespoke piece varies depending on the design.</p>
+    <h2 class="big" style="margin-top:44px;">Enquire</h2>
+    <p>For bespoke commissions or further information, please get in touch with us to arrange a private consultation.</p>
+    <div class="enquire-cta" onclick="enquireBespoke()">ENQUIRE</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     RETAILERS
+════════════════════════════════ -->
+<div id="page-event" class="page">
+  <div class="event-wrap">
+    <h2 class="big">Join NASIBE</h2>
+    <p class="event-intro">Leave your details to receive news of new pieces and collections.</p>
+    <form id="ev-form" class="eq-grid" onsubmit="submitEvent(event)">
+      <div class="eq-field"><input id="ev-first" placeholder="Name" autocomplete="off" required></div>
+      <div class="eq-field"><input id="ev-last" placeholder="Surname" autocomplete="off" required></div>
+      <div class="eq-field full"><input id="ev-email" type="email" placeholder="E-mail" autocomplete="off" required></div>
+      <div class="eq-field full"><input id="ev-phone" type="tel" placeholder="Phone" autocomplete="off" required></div>
+      <div class="event-interests"><span>I am interested in (optional)</span><label><input type="checkbox" name="ev-int" value="Pendants"><i>Pendants</i></label><label><input type="checkbox" name="ev-int" value="Earrings"><i>Earrings</i></label><label><input type="checkbox" name="ev-int" value="Rings"><i>Rings</i></label><label><input type="checkbox" name="ev-int" value="Bracelets"><i>Bracelets</i></label><label><input type="checkbox" name="ev-int" value="The Moiree Bags"><i>The Moiree Bags</i></label><label><input type="checkbox" name="ev-int" value="Bespoke"><i>Bespoke</i></label></div>
+      <input class="event-hp" id="ev-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="event-consent">By submitting, you agree to receive the NASIBE&nbsp;DHK newsletter. You can unsubscribe at any time. <a onclick="nav('privacy')" style="cursor:pointer;text-decoration:underline;">Privacy</a></p>
+      <div class="eq-submit"><button id="ev-btn" type="submit">Submit</button></div>
+    </form>
+    <div id="ev-success">Thank you for joining us.</div>
+    <div class="event-qr"><img src="event-qr.png" alt="QR code to sign up on your own phone"><span>Scan to sign up on your phone</span></div>
+  </div>
+</div>
+
+<div id="page-retailers" class="page">
+  <div class="text-center">
+    <h2 class="big">Retailers</h2>
+    <div class="retailer-name">Jaune Bebek</div>
+    <p style="margin-top:16px;">Bebek Mahallesi, Germencik Sokak<br>Belen Apt. No: 2, Daire: 1<br>Bebek, Istanbul</p>
+    <p><a href="https://jauneistanbul.com/" target="_blank" rel="noopener" style="color:inherit;">jauneistanbul.com</a><br>T: <a href="tel:+905306142251" style="color:inherit;">+90 530 614 22 51</a></p>
+  </div>
+</div>
+
 <!-- ════════════════════════════════
      CONTACT
 ════════════════════════════════ -->
@@ -585,6 +768,8 @@
       <div>
         <h4>Press &amp; Stock</h4>
         <a href="mailto:info@nasibedhk.com">info@nasibedhk.com</a>
+        <div style="margin-top:8px;font-size:10.6px;opacity:0.7;">For press enquiries:</div>
+        <a href="mailto:press@nasibedhk.com">press@nasibedhk.com</a>
       </div>
     </div>
   </div>
@@ -708,7 +893,7 @@
       <div></div>
       <div class="sheet-content">
         <h3>Delivery &amp; Shipping</h3>
-        <p>We offer free shipping, including freight, duty, and taxes, to Turkey. For other locations, please email info@nasibedhk.com</p>
+        <p>We offer free shipping, including freight, duty, and taxes, to Turkey. We also ship internationally. For shipping to other locations, please email info@nasibedhk.com</p>
         <p>All in-stock orders ship in 5–7 business days. If your order is not in stock we will contact you with a delivery window.</p>
         <div class="slabel">Same-Day Deliveries</div>
         <p>Available for select Istanbul addresses. Please contact us to confirm eligibility before placing your order.</p>
@@ -766,7 +951,10 @@
   <div class="menu-wrap">
     <div class="menu-btn" onclick="toggleMenu(this)">MENU</div>
     <div class="menu-dropdown" id="menu-global">
-      <a onclick="nav('products');closeMenu()">CURRENT</a>
+      <a onclick="nav('collections');closeMenu()">COLLECTIONS</a>
+      <a onclick="nav('objects');closeMenu()">OBJECTS</a>
+      <a onclick="nav('bespoke');closeMenu()">BESPOKE</a>
+      <a onclick="nav('retailers');closeMenu()">RETAILERS</a>
       <a onclick="nav('about');closeMenu()">ABOUT</a>
       <a onclick="nav('contact');closeMenu()">CONTACT</a>
     </div>
@@ -799,8 +987,8 @@ document.addEventListener('click', function(e) {
 
 // ── Page router ──
 const pageMap = {
-  home:'page-home', products:'page-products', detail:'page-detail',
-  about:'page-about', contact:'page-contact', privacy:'page-privacy', terms:'page-terms',
+  home:'page-home', collections:'page-collections', objects:'page-objects', ciy:'page-ciy', products:'page-products', detail:'page-detail',
+  about:'page-about', bespoke:'page-bespoke', retailers:'page-retailers', event:'page-event', contact:'page-contact', privacy:'page-privacy', terms:'page-terms',
   deliveryReturns:'page-delivery-returns'
 };
 
@@ -810,13 +998,17 @@ function nav(name, pushHistory) {
   }
   closeMenu();
   const amblem = document.getElementById('amblem-container');
-  if (amblem) amblem.style.display = (name === 'products' || name === 'contact' || name === 'detail') ? 'block' : 'none';
+  if (amblem) amblem.style.display = (name === 'products' || name === 'ciy' || name === 'objects' || name === 'contact' || name === 'detail') ? 'block' : 'none';
   const gNav = document.getElementById('global-nav');
-  if (gNav) gNav.classList.toggle('on-home', name === 'home');
+  if (gNav) {
+    gNav.classList.toggle('on-home', name === 'home');
+    gNav.classList.toggle('on-dark', name === 'collections');
+  }
   const cr = document.querySelector('.inner-copyright');
   if (cr) {
-    cr.classList.toggle('on-light', name !== 'home');
-    if (name !== 'home') cr.classList.add('scroll-hidden');
+    const onImage = (name === 'home' || name === 'collections');
+    cr.classList.toggle('on-light', !onImage);
+    if (!onImage) cr.classList.add('scroll-hidden');
     else cr.classList.remove('scroll-hidden');
   }
   window.scrollTo(0,0);
@@ -837,7 +1029,7 @@ window.addEventListener('popstate', function(e) {
 });
 
 // Set initial history state so back button works from first page
-history.replaceState({ page: 'home' }, '', window.location.href);
+history.replaceState({ page: location.hash === '#event' ? 'event' : 'home' }, '', window.location.href);
 
 // ── Sheets ──
 function openSheet(name) {
@@ -845,7 +1037,7 @@ function openSheet(name) {
     const p = currentProduct;
     const el = document.getElementById('care-content');
     if (el && p) {
-      el.innerHTML = `
+      el.innerHTML = p.care ? ciyCareHTML(p) : `
         <h3>Composition &amp; Care</h3>
         <p><strong>Material:</strong> ${p.materialFull || p.material}</p>
         <p>All NASIBE&nbsp;DHK pieces are crafted from ethically sourced Rosewood and .925 Sterling Silver. Gemstones are natural and untreated.</p>
@@ -859,6 +1051,12 @@ function openSheet(name) {
         <p>Gently wipe the silver components with a soft polishing cloth. For the wood, a simple wipe with a dry, soft cotton cloth is sufficient.</p>
       `;
     }
+  }
+  if (name === 'enquire') {
+    const h = document.querySelector('#overlay-enquire h3');
+    if (h) h.textContent = (currentProduct && currentProduct.preorder) ? 'Pre-Order' : 'Enquire';
+    const sz = document.getElementById('eq-size');
+    if (sz && !sz.value && currentSel.size) sz.value = currentSel.size;
   }
   const o = document.getElementById('overlay-'+name);
   if(!o) return;
@@ -997,69 +1195,419 @@ const PRODUCTS = {
 };
 
 
-function openDetail(id) {
-  const p = PRODUCTS[id];
-  if (!p) return;
-  currentProduct = p;
+// ── ÇİY, Collection II ──
+const UNIQUE = 'Each piece of rosewood is naturally unique and may vary slightly in colour and grain.';
+const CARAT = ' Carat weight may vary from piece to piece.';
+const PENDANT_AVAIL = 'Available with a gold chain or a dark brown leather cord. Also available as a pendant only.';
+const CORD_NOTE = 'The leather cord fastens with a sliding knot.';
+const pendantDetails = line => st => [line, PENDANT_AVAIL, st.chain === 'Dark brown leather cord' ? CORD_NOTE : null].filter(Boolean);
+const GOLD_CHAIN = 'Gold chain';
+const LEATHER_CORD = 'Dark brown leather cord';
+const PENDANT_ONLY = 'Pendant only';
+const YELLOW = '18K yellow gold';
+const WHITE = '18K white gold';
 
-  // Populate left info
-  document.getElementById('detail-info').innerHTML = `
+const imgList = (slug, nums) => nums.map(n => 'ciy-' + slug + '-' + n + '.webp');
+const imgSet = (slug, n) => Array.from({ length: n }, (_, i) => 'ciy-' + slug + '-' + (i + 1) + '.webp');
+const pendantOption = { key:'chain', label:'Chain', def:GOLD_CHAIN, choices:[GOLD_CHAIN, LEATHER_CORD, PENDANT_ONLY] };
+const pendantPrice = base => base;
+const ringOption = { key:'size', label:'Ring size', choices:['53', '54', '55'] };
+const braceletSize = { key:'size', label:'Size', choices:['Petite', 'Regular', 'Large'] };
+
+function puddleBracelet(o) {
+  const dia = s => s.diamonds !== 'Without diamonds';
+  return {
+    name: o.name,
+    desc: 'Hand-carved rosewood and ' + o.gold + ' in a sculptural bracelet form. Also available without diamonds.',
+    material: s => 'Rosewood' + (dia(s) ? ', ' : ' and ') + o.gold + (dia(s) ? ' and white diamonds.' : '.'),
+    details: s => (dia(s) ? ['Set with approximately ' + o.stones + ' white diamonds, totalling approximately ' + o.ct + ' ct.'] : [])
+      .concat('Hinged opening with a push-button clasp.'),
+    sizing: 'Sizing refers to wrist circumference. Available in Petite, Regular and Large. Bespoke sizing available upon request.',
+    note: s => 'Each piece of rosewood is individually hand-carved and may vary slightly in shape, colour and grain.' + (dia(s) ? CARAT : ''),
+    price: s => dia(s) ? o.withDiamonds : o.withoutDiamonds,
+    gridPrice: o.withoutDiamonds + ' – ' + o.withDiamonds,
+    options: [
+      { key:'diamonds', label:'Diamonds', def:'With diamonds', choices:['With diamonds', 'Without diamonds'] },
+      { key:'finish', label:'Finish', def:'Polished', choices:['Polished', 'Brushed'] },
+      braceletSize
+    ],
+    imgs: o.imgs,
+    care: s => dia(s) ? 'II' : 'I',
+    bracelet: true,
+    vat: false
+  };
+}
+
+function dropEarrings(name, length, single, pair) {
+  return {
+    name: name,
+    desc: 'Hand-carved rosewood drops with polished 18K yellow gold spheres.',
+    material: 'Rosewood and 18K yellow gold.',
+    details: ['Polished gold finish.', 'Butterfly backs.', 'Available individually or as a pair.'],
+    sizing: 'Length: ' + length,
+    note: UNIQUE,
+    price: s => s.qty === 'Single' ? single : pair,
+    gridPrice: single + ' single / ' + pair + ' pair',
+    options: [{ key:'qty', label:'Quantity', def:'Pair', choices:['Single', 'Pair'] }],
+    care: 'I',
+    vat: false
+  };
+}
+
+const OBJECT_IDS = ['kese-jet-black', 'kese-midnight', 'clutch-khaki', 'clutch-rose', 'clutch-mustard', 'clutch-brown'];
+const SILK = 'Handwoven moiré silk';
+const ONE_TIME = 'Part of a one-time edition. This piece will not be reproduced.';
+function keseBag(id, color, img) {
+  return {
+    name: 'Kese Moiree, ' + color,
+    desc: 'The Moiree. Handcrafted drawstring bag in ' + color.toLowerCase() + '.',
+    material: 'Fabric: ' + SILK + '<br>Tassel: Silk, 23 cm',
+    sizing: '22 × 16 cm',
+    note: ONE_TIME, price: '$795', imgs: [img],
+    noCare: true, vat: false, footer: 'Handwoven in Gaziantep, Turkey'
+  };
+}
+function clutchBag(color, price, imgs) {
+  return {
+    name: 'Clutch Moiree, ' + color,
+    desc: 'The Moiree. Handcrafted clutch in ' + color.toLowerCase() + '.',
+    material: 'Fabric: ' + SILK + '<br>Closure: Frog fastening',
+    sizing: '12 × 30 cm',
+    note: ONE_TIME, price: price, imgs: imgs,
+    noCare: true, vat: false, footer: 'Handwoven in Gaziantep, Turkey'
+  };
+}
+Object.assign(PRODUCTS, {
+  'kese-jet-black': keseBag('kese-jet-black', 'Jet Black', 'obj-kese-jet-black-1.webp'),
+  'kese-midnight': keseBag('kese-midnight', 'Midnight', 'obj-kese-midnight-1.webp'),
+  'clutch-khaki': clutchBag('Khaki', '$695', ['obj-clutch-khaki-1.webp', 'obj-clutch-khaki-2.webp']),
+  'clutch-rose': clutchBag('Rose', '$695', ['obj-clutch-rose-1.webp', 'obj-clutch-rose-2.webp']),
+  'clutch-mustard': clutchBag('Mustard', '$695', ['obj-clutch-mustard-1.webp']),
+  'clutch-brown': clutchBag('Brown', '$695', ['obj-clutch-brown-1.webp', 'obj-clutch-brown-2.webp'])
+});
+
+const CIY_IDS = [
+  'small-egg-pendant', 'large-egg-pendant', 'diamond-acorn-pendant', 'diamond-acorn-earrings',
+  'diamond-acorn-ring', 'diamond-acorn-bracelet', 'diamond-puddle-ring', 'thin-puddle-bracelet', 'thin-puddle-bracelet-white',
+  'thick-puddle-bracelet', 'thick-puddle-bracelet-white', 'pebble-earrings', 'paloma-earrings', 'long-drop-earrings',
+  'midi-drop-earrings', 'triple-topaz-pendant', 'citrine-pendant'
+];
+
+Object.assign(PRODUCTS, {
+  'small-egg-pendant': {
+    name: 'Small Egg Pendant',
+    desc: 'Hand-carved rosewood and 18K yellow gold, half pavé-set with diamonds.',
+    material: 'Rosewood, 18K yellow gold and white diamonds.<br>18K yellow gold chain.',
+    details: pendantDetails('Set with approximately 140 white diamonds, totalling approximately 1.10–1.15 ct.'),
+    sizing: 'Pendant: 2 × 1 cm<br>Chain: 53 cm',
+    note: UNIQUE + CARAT,
+    price: pendantPrice('$5,000'),
+    options: [pendantOption],
+    imgs: imgSet('small-egg-pendant', 2),
+    care: 'II', vat: false
+  },
+  'large-egg-pendant': {
+    name: 'Large Egg Pendant',
+    desc: 'Hand-carved rosewood and 18K yellow gold, half pavé-set with diamonds.',
+    material: 'Rosewood, 18K yellow gold and white diamonds.<br>14K yellow gold chain.',
+    details: pendantDetails('Set with approximately 250 white diamonds, totalling approximately 2.30 ct.'),
+    sizing: 'Pendant: approximately 2.5 × 2 cm<br>Chain: 67 cm',
+    note: UNIQUE + CARAT,
+    price: pendantPrice('$7,500'),
+    options: [pendantOption],
+    imgs: imgSet('large-egg-pendant', 2),
+    care: 'II', vat: false
+  },
+  'diamond-acorn-pendant': {
+    name: 'Diamond Acorn Pendant',
+    desc: 'Hand-carved rosewood with pavé-set diamond cap in 18K yellow gold.',
+    material: 'Rosewood, 18K yellow gold and white diamonds.<br>14K yellow gold chain.',
+    details: pendantDetails('Set with approximately 183 white diamonds, totalling approximately 2.60 ct.'),
+    sizing: 'Pendant: 2.5 × 1 cm<br>Chain: 70 cm',
+    note: UNIQUE + CARAT,
+    price: pendantPrice('$8,500'),
+    options: [pendantOption],
+    imgs: imgSet('diamond-acorn-pendant', 4),
+    care: 'II', vat: false
+  },
+  'diamond-acorn-earrings': {
+    name: 'Diamond Acorn Earrings',
+    desc: 'Hand-carved rosewood with pavé-set diamond caps in 18K yellow gold.',
+    material: 'Rosewood, 18K yellow gold and white diamonds.',
+    details: ['Set with approximately 296 white diamonds, totalling approximately 4.20 ct per pair.', 'Hook fastening.', 'Sold as a pair.'],
+    sizing: '3 × 1.5 cm',
+    note: UNIQUE + CARAT,
+    price: '$12,000',
+    imgs: imgList('diamond-acorn-earrings', [1, 3, 2]),
+    care: 'II', vat: false
+  },
+  'diamond-acorn-ring': {
+    name: 'Diamond Acorn Ring',
+    desc: 'Hand-carved rosewood with pavé-set diamond cap in 18K yellow gold.',
+    material: 'Rosewood, 18K yellow gold and white diamonds.',
+    details: ['Set with approximately 67 white diamonds, totalling approximately 0.45–0.48 ct.'],
+    sizing: 'Diamond cap: 8 mm<br>Ring sizes: 53, 54, 55',
+    note: UNIQUE + CARAT,
+    price: '$3,500',
+    options: [ringOption],
+    imgs: imgList('diamond-acorn-ring', [1, 5, 2]),
+    care: 'II', vat: false
+  },
+  'diamond-acorn-bracelet': {
+    name: 'Diamond Acorn Bracelet',
+    desc: '18K yellow gold with hand-carved rosewood and a pavé-set diamond cap.',
+    material: 'Rosewood, 18K yellow gold and white diamonds.',
+    details: ['Set with approximately 65 white diamonds, totalling approximately 0.92 ct.', 'Spring-hinged opening mechanism.'],
+    sizing: 'Diamond cap: approximately 1 × 1 cm<br>Petite: 12.5–14 cm<br>Regular: 14–15.5 cm<br>Large: 15.5–17 cm<br>Sizing refers to wrist circumference. Bespoke sizing available upon request.',
+    note: UNIQUE + CARAT,
+    price: '$11,500',
+    options: [braceletSize],
+    imgs: imgList('diamond-acorn-bracelet', [1, 3, 2]),
+    care: 'II', bracelet: true, vat: false
+  },
+  'diamond-puddle-ring': {
+    name: 'Diamond Puddle Ring',
+    desc: 'Hand-carved rosewood with an 18K yellow gold band, inset with a pavé-set diamond puddle.',
+    material: 'Rosewood, 18K yellow gold and white diamonds.',
+    details: ['Set with approximately 12 white diamonds, totalling approximately 0.13–0.15 ct.'],
+    sizing: 'Ring sizes: 53, 54, 55',
+    note: UNIQUE + CARAT,
+    price: '$4,800',
+    options: [ringOption],
+    imgs: imgList('diamond-puddle-ring', [3, 4, 1, 2, 5]),
+    care: 'II', vat: false
+  },
+  'thin-puddle-bracelet': puddleBracelet({
+    name: 'Thin Puddle Bracelet, Yellow Gold', gold: YELLOW, stones: 50, ct: '0.34',
+    withoutDiamonds: '$7,500', withDiamonds: '$10,500',
+    imgs: imgSet('thin-puddle-yellow', 3)
+  }),
+  'thin-puddle-bracelet-white': puddleBracelet({
+    name: 'Thin Puddle Bracelet, White Gold', gold: WHITE, stones: 50, ct: '0.34',
+    withoutDiamonds: '$7,500', withDiamonds: '$10,500',
+    imgs: ['ciy-thin-puddle-white-3.webp', 'ciy-puddle-white-pair-1.webp', 'ciy-thin-puddle-white-1.webp', 'ciy-thin-puddle-white-2.webp']
+  }),
+  'thick-puddle-bracelet': puddleBracelet({
+    name: 'Thick Puddle Bracelet, Yellow Gold', gold: YELLOW, stones: 45, ct: '0.37',
+    withoutDiamonds: '$8,500', withDiamonds: '$12,000',
+    imgs: imgList('thick-puddle-yellow', [1, 4, 2, 3])
+  }),
+  'thick-puddle-bracelet-white': puddleBracelet({
+    name: 'Thick Puddle Bracelet, White Gold', gold: WHITE, stones: 45, ct: '0.37',
+    withoutDiamonds: '$8,500', withDiamonds: '$12,000',
+    imgs: ['ciy-thick-puddle-white-1.webp', 'ciy-puddle-white-pair-1.webp', 'ciy-thick-puddle-white-2.webp', 'ciy-thick-puddle-white-3.webp']
+  }),
+  'pebble-earrings': {
+    name: 'Pebble Earrings',
+    desc: 'Hand-carved rosewood and 18K yellow gold with pavé-set diamond spheres.',
+    material: 'Rosewood, 18K yellow gold and white diamonds.',
+    details: ['Set with approximately 280 white diamonds, totalling approximately 1.50–1.55 ct per pair.', 'The individual elements are connected, allowing the earrings to move.', 'Butterfly backs.', 'Sold as a pair.'],
+    sizing: 'Length: 5 cm',
+    note: UNIQUE + CARAT,
+    price: '$7,500',
+    imgs: imgSet('pebble-earrings', 2),
+    care: 'II', vat: false
+  },
+  'paloma-earrings': {
+    name: 'Paloma Earrings',
+    desc: 'Hand-carved rosewood drops with extended hooks in polished 18K yellow gold.',
+    material: 'Rosewood and 18K yellow gold.',
+    details: ['Polished gold finish.', 'Hook fastening.', 'Sold as a pair.'],
+    sizing: 'Length: approximately 5.5 cm',
+    note: UNIQUE,
+    price: '$3,000',
+    imgs: imgList('paloma-earrings', [1, 3, 2]),
+    care: 'I', vat: false
+  },
+  'long-drop-earrings': Object.assign(dropEarrings('Long Drop Earrings', '4.5 cm', '$1,350', '$2,400'), {
+    imgs: imgList('long-drop-earrings', [1, 2]).concat('ciy-drop-earrings-pair-1.webp')
+  }),
+  'midi-drop-earrings': Object.assign(dropEarrings('Midi Drop Earrings', '3 cm', '$1,250', '$2,200'), {
+    imgs: ['ciy-midi-drop-earrings-1.webp', 'ciy-long-drop-earrings-3.webp', 'ciy-long-drop-earrings-4.webp']
+  }),
+  'triple-topaz-pendant': {
+    name: 'Triple Topaz Pendant',
+    desc: 'Hand-carved rosewood and 18K yellow gold with three smoky topaz stones.',
+    material: 'Rosewood, 18K yellow gold and smoky topaz.<br>14K yellow gold chain.',
+    details: pendantDetails(null),
+    sizing: 'Pendant: 4 cm<br>Chain: 52 cm',
+    note: UNIQUE + CARAT,
+    price: pendantPrice('$2,900'),
+    options: [pendantOption],
+    imgs: imgSet('triple-topaz-pendant', 2),
+    care: 'III', vat: false
+  },
+  'citrine-pendant': {
+    name: 'Citrine Pendant',
+    desc: 'Hand-carved rosewood and 18K yellow gold, inset with citrine.',
+    material: 'Rosewood, 18K yellow gold and citrine.<br>14K yellow gold chain.',
+    details: pendantDetails('Set with approximately 2.10 ct of citrine.'),
+    sizing: 'Pendant: 2 × 1.5 cm<br>Chain: 40 cm',
+    note: UNIQUE + CARAT,
+    price: pendantPrice('$1,900'),
+    options: [pendantOption],
+    imgs: imgSet('citrine-pendant', 3),
+    care: 'III', vat: false
+  }
+});
+
+function enquireBespoke() {
+  currentProduct = { name: 'NASIBE BESPOKE' };
+  currentSel = {};
+  openSheet('enquire');
+}
+
+CIY_IDS.forEach(id => { PRODUCTS[id].preorder = true; });
+
+// ── Detail page helpers (selection state) ──
+let currentSel = {};
+let currentImgKey = '';
+const pv = (p, k) => typeof p[k] === 'function' ? p[k](currentSel) : p[k];
+const defaultSel = p => { const s = {}; (p.options || []).forEach(o => { if (o.def) s[o.key] = o.def; }); return s; };
+
+function renderCiyGrid() {
+  renderGrid('ciy-grid', CIY_IDS);
+  renderGrid('objects-grid', OBJECT_IDS);
+}
+function renderGrid(elId, ids) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = ids.map(id => {
+    const p = PRODUCTS[id];
+    const s = defaultSel(p);
+    const imgs = typeof p.imgs === 'function' ? p.imgs(s) : p.imgs;
+    const price = p.gridPrice || (typeof p.price === 'function' ? p.price(s) : p.price);
+    return `
+    <div class="product-card" onclick="openDetail('${id}')">
+      <div class="product-img-wrap"><img src="${imgs[0]}" loading="lazy" onerror="this.style.display='none'" alt="${p.name}"><span class="ph">${p.name}</span></div>
+      <div class="product-name">${p.name.toUpperCase()}</div>
+      <div class="product-price">${price}</div>
+    </div>`;
+  }).join('');
+}
+renderCiyGrid();
+
+function pickOpt(k, v) {
+  currentSel[k] = v;
+  renderDetailInfo();
+  renderDetailImages();
+  watchFirstImage();
+  setTimeout(alignEnquire, 0);
+}
+document.getElementById('detail-info').addEventListener('click', e => {
+  const t = e.target.closest('.opt');
+  if (t) pickOpt(t.dataset.k, t.dataset.v);
+});
+
+function enquiryProductLine(p) {
+  if (!p.options) return p.name;
+  const chosen = p.options.filter(o => currentSel[o.key]).map(o => o.label + ': ' + currentSel[o.key]);
+  return [p.name].concat(chosen, pv(p, 'price')).join(' — ');
+}
+
+function ciyCareHTML(p) {
+  const v = pv(p, 'care');
+  const made = { I:'hand-carved rosewood and 18K gold', II:'hand-carved rosewood, 18K gold and white diamonds', III:'hand-carved rosewood, 18K gold and gemstones' }[v];
+  const wipe = { I:'Gently wipe with a soft, dry cloth.', II:'Gently wipe the wood, gold and diamonds with a soft, dry cloth.', III:'Gently wipe the wood, gold and gemstones with a soft, dry cloth.' }[v];
+  const sec = (t, x) => '<div class="slabel">' + t + '</div><p>' + x + '</p>';
+  return '<h3>Composition &amp; Care</h3>'
+    + '<p><strong>Material:</strong> ' + pv(p, 'material') + '</p>'
+    + '<p>Crafted from ' + made + '.</p>'
+    + sec('Avoid Water', 'Do not swim, shower or bathe with your jewellery. Exposure to water may cause the wood to swell or crack.')
+    + sec('No Chemicals', 'Apply perfumes, lotions and hairspray before putting on your jewellery. Avoid direct contact with alcohol, oils and chemical products.')
+    + sec('Storage', 'Store your jewellery individually in its original NASIBE&nbsp;DHK packaging, away from direct sunlight, extreme heat and humidity.')
+    + sec('Cleaning', wipe + ' Avoid abrasive materials, polishing compounds, ultrasonic and steam cleaning.')
+    + (v === 'III' ? sec('Gemstones', 'Avoid impact and sudden changes in temperature. Handle gemstones with care to protect their surface and setting.') : '')
+    + sec('Rosewood', 'Rosewood is a natural material. Each piece is unique in its colour and grain and may develop a natural patina over time.')
+    + (p.bracelet ? sec('Handling', 'Always use the opening mechanism when putting on or removing the bracelet. Avoid forcing or bending the piece.') : '')
+    + (currentSel.chain === LEATHER_CORD ? sec('Leather Care', 'Avoid contact with water, perfumes, oils and chemicals. Store in a dry place, away from direct sunlight and heat. The leather may naturally soften and develop character over time.') : '')
+    + sec('Aftercare', 'For enquiries regarding the care, maintenance or repair of your jewellery, please contact <a href="mailto:info@nasibedhk.com" style="color:inherit;">info@nasibedhk.com</a>. Each piece will be assessed individually.');
+}
+
+function materialText(p) {
+  let m = pv(p, 'material');
+  if (currentSel.chain === LEATHER_CORD) m = m.replace(/<br>1[48]K yellow gold chain\./, '<br>Dark brown leather cord.');
+  else if (currentSel.chain === PENDANT_ONLY) m = m.replace(/<br>1[48]K yellow gold chain\./, '');
+  return m;
+}
+
+function renderDetailInfo() {
+  const p = currentProduct;
+  const left = document.getElementById('detail-info');
+  const keep = left.scrollTop;
+  const optsHTML = (p.options || []).map(o => `
+    <div class="label">${o.label}</div>
+    <div class="opts">${o.choices.map(c => `<span class="opt${currentSel[o.key] === c ? ' sel' : ''}" data-k="${o.key}" data-v="${c}">${c}</span>`).join('')}</div>`).join('');
+  const d = pv(p, 'details');
+  const detailsHTML = (d && d.length) ? `<div class="label">Details</div><p>${Array.isArray(d) ? d.join('<br>') : d}</p>` : '';
+  left.innerHTML = `
     <div style="flex:0.3"></div>
     <h3>${p.name}</h3>
     <p>${p.desc}</p>
     <div class="label">Material</div>
-    <p>${p.material}</p>
+    <p>${materialText(p)}</p>
+    ${detailsHTML}
     <div class="label">Sizing</div>
-    <p>${p.sizing}</p>
-    <div class="note">${p.note}</div>
-    <div class="price">${p.price}</div>
+    <p>${pv(p, 'sizing')}</p>
+    <div class="note">${pv(p, 'note')}</div>
+    <div class="price">${pv(p, 'price')}</div>
     <div class="price-vat">VAT included</div>
+    ${optsHTML ? '<div class="detail-opts">' + optsHTML + '</div>' : ''}
+    <div class="enquire-cta" onclick="openSheet('enquire')">${p.preorder ? 'PRE-ORDER' : 'ENQUIRE'}</div>
     <div class="detail-links">
-      <span class="detail-link" onclick="openSheet('care')">Composition &amp; Care</span>
+      ${p.noCare ? '' : '<span class="detail-link" onclick="openSheet(\'care\')">Composition &amp; Care</span>'}
       <span class="detail-link" onclick="openSheet('delivery')">Delivery &amp; Shipping</span>
       <span class="detail-link" onclick="openSheet('returns')">Returns &amp; Exchanges</span>
     </div>
-    <div class="hand-crafted">Hand Crafted in Istanbul</div>
-    <div class="enquire-cta" onclick="openSheet('enquire')">ENQUIRE</div>
+    <div class="hand-crafted">${p.footer || 'Handcrafted in Istanbul'}</div>
     <div class='detail-amblem' style="display:none"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630.27 397.1" style="width:30px;height:auto;display:block;margin-left:auto;margin-top:16px;opacity:0.7;"><path fill="#7C695E" d="M618.35,144.18c-9.3-20.63-23.35-38.9-39.65-54.51-18.6-17.9-40.29-32.49-63.16-44.35-25.7-13.36-53.12-23.35-81.17-30.62-30.99-7.96-62.79-12.5-94.75-14.11-8.07-.37-16.14-.59-24.21-.59h-.48c-32.7.05-65.36,3.15-97.37,9.73-29.12,5.99-57.71,14.8-84.86,26.93-24.15,10.79-47.24,24.31-67.71,41.15-18.06,14.8-34.2,32.33-45.96,52.58C8.34,148.88,1.56,169.56.22,190.94c-1.28,21.27,3.05,42.54,11.76,61.94,9.24,20.68,23.3,38.96,39.6,54.56,18.65,17.85,40.29,32.49,63.16,44.35,25.7,13.36,53.12,23.35,81.17,30.57,30.99,8.02,62.79,12.56,94.75,14.11,8.23.43,16.46.64,24.69.64,32.81-.05,65.62-3.15,97.74-9.73,29.12-5.99,57.66-14.8,84.81-26.93,24.1-10.85,47.13-24.37,67.6-41.15,18.01-14.8,34.09-32.33,45.8-52.58,10.69-18.49,17.47-39.17,18.76-60.55,1.28-21.27-2.99-42.54-11.7-61.99M561.12,125.37c-1.28,2.14-2.57,4.28-3.95,6.31-3.63,5.45-7.91,10.37-12.45,15.12-8.02,8.44-16.67,16.25-25.38,23.99-.86.75-1.6,1.55-2.51,2.3-.11.11-.37.21-.64.37v-70.65c0-2.78-.05-5.56,0-8.28.11-2.35.48-5.18,2.46-6.68,1.66-1.28,4.01-1.71,6.04-1.82,5.02-.32,10.15.75,14.91,2.19,10.58,3.31,20.47,11.49,23.67,22.39,1.55,5.24.59,10.1-2.14,14.75M516.17,242.13c0-5.4.11-10.69,1.23-16.03,1.39-6.63,3.79-13.09,7.21-18.97,6.52-11.33,17.63-21.22,31.48-20.47,12.34.69,21.8,10.37,28.11,20.2,5.61,8.71,9.14,18.54,9.41,29.02.27,8.92-1.92,17.85-6.41,25.6-3.1,5.4-7.16,10.05-11.76,14.21-12.08,10.95-26.56,18.76-42.7,21.7-5.45,1.02-11.01,1.39-16.57,1.28v-56.54ZM395.62,379.09c-17.53,5.45-36.39,5.93-54.61,5.02-8.5-.43-16.99-1.18-25.49-1.87-.05,0-.11-.05-.16-.05-26.02-1.87-51.84-7.48-76.15-16.94-12.02-4.7-23.19-10.31-33.77-17.74-15.55-10.9-29.61-24.37-39.17-40.88-3.79-6.52-7.27-13.31-9.73-20.41-.91-2.78-1.71-5.61-2.14-8.44-.48-3.1-.48-6.25-.59-9.35-.16-7.21,0-14.43.16-21.59.11-3.26.16-6.47.21-9.73,0-2.62,0-5.24.48-7.86,2.99-14.96,17.9-24.53,31.53-28.86.32-.11.64-.16.96-.27,1.55-.43,1.6-2.78,0-3.15-3.58-.96-7.05-2.4-10.37-4.01-6.79-3.37-13.31-7.91-17.63-14.16-2.4-3.53-4.06-7.53-4.7-11.76-.59-4.01-.27-8.23-.27-12.29v-44.41c4.92,2.83,9.78,5.77,14.64,8.71,34.15,20.63,66.64,43.98,98.86,67.44,15.92,11.54,31.69,23.3,47.77,34.57,8.92,6.25,18.12,12.13,27.2,18.17,22.76,15.18,45.69,31.05,64.5,51.09,15.66,16.67,31.64,40.99,20.52,64.39-6.09,12.83-18.97,20.31-32.06,24.37M234.66,18.01c17.58-5.45,36.39-5.99,54.61-5.02,8.5.43,16.99,1.18,25.49,1.87h.16c26.02,1.92,51.84,7.48,76.15,16.99,12.02,4.7,23.19,10.31,33.77,17.74,15.55,10.9,29.6,24.37,39.17,40.88,3.79,6.52,7.27,13.25,9.73,20.41.91,2.73,1.71,5.56,2.14,8.44.48,3.1.48,6.25.59,9.35.16,7.21,0,14.43-.16,21.59-.05,3.26-.16,6.47-.21,9.73,0,2.62,0,5.24-.48,7.86-2.99,14.96-17.9,24.53-31.53,28.8l-.96.32c-1.55.43-1.55,2.73,0,3.15,3.58.91,7.05,2.4,10.37,4.01,6.79,3.31,13.31,7.86,17.63,14.16,2.4,3.53,4.06,7.53,4.7,11.76.59,4.01.27,8.23.27,12.29v44.41c-5.02-2.89-9.94-5.88-14.86-8.82-34.2-20.52-66.8-43.55-99.13-66.85-15.82-11.33-31.48-22.93-47.4-34.09-9.08-6.36-18.44-12.34-27.68-18.6-22.6-15.28-45.37-31.37-64.07-51.51-15.5-16.78-31.48-41.15-20.36-64.5,6.09-12.88,18.97-20.31,32.06-24.37M114.1,154.92c0,5.45-.11,10.74-1.23,16.09-1.39,6.63-3.79,13.09-7.21,18.97-6.52,11.28-17.63,21.22-31.48,20.47-12.4-.69-21.86-10.47-28.16-20.36-5.66-8.82-9.19-18.81-9.41-29.34-.16-8.98,2.19-17.8,6.68-25.54,3.1-5.18,7.05-9.73,11.54-13.79,12.08-10.96,26.56-18.76,42.7-21.7,5.45-1.02,11.01-1.44,16.57-1.34v56.54ZM69.16,271.74c1.28-2.14,2.56-4.28,3.95-6.36,3.63-5.4,7.96-10.37,12.45-15.07,8.02-8.44,16.67-16.3,25.38-23.99.86-.75,1.66-1.6,2.51-2.3.11-.11.37-.27.64-.37v70.65c0,2.78.11,5.5,0,8.28-.11,2.3-.48,5.13-2.46,6.68-1.66,1.28-3.95,1.71-6.04,1.82-5.02.32-10.1-.75-14.91-2.24-10.58-3.26-20.47-11.44-23.67-22.34-1.55-5.24-.59-10.1,2.14-14.75"/></svg></div>
   `;
 
-  // Populate right images
-  document.getElementById('detail-images').innerHTML = p.imgs.map(src => `
+  left.scrollTop = keep;
+}
+
+function renderDetailImages(force) {
+  const p = currentProduct;
+  const list = typeof p.imgs === 'function' ? p.imgs(currentSel) : p.imgs;
+  const key = list.join('|');
+  if (!force && key === currentImgKey) return;
+  currentImgKey = key;
+  const right = document.getElementById('detail-images');
+  right.innerHTML = list.map((src, i) => `
     <div class="detail-img">
-      <img src="${src}" alt="${p.name}" onerror="this.parentNode.querySelector('.ph-fb') && (this.parentNode.querySelector('.ph-fb').style.display='flex'); this.style.display='none'">
+      <img src="${src}" alt="${p.name}"${i > 0 ? ' loading="lazy"' : ''} onerror="this.parentNode.querySelector('.ph-fb') && (this.parentNode.querySelector('.ph-fb').style.display='flex'); this.style.display='none'">
       <span class="ph ph-fb" style="display:none">${p.name}</span>
     </div>
   `).join('');
+  right.scrollTop = 0;
+}
 
-  // Scroll right panel to top
-  const right = document.getElementById('detail-images');
-  if (right) right.scrollTop = 0;
+// Align ENQUIRE with first image bottom after image loads
+function watchFirstImage() {
+  const fi = document.querySelector('#page-detail .detail-img:first-child img');
+  if (!fi) return;
+  if (fi.complete) { setTimeout(alignEnquire, 50); }
+  else { fi.addEventListener('load', function() { setTimeout(alignEnquire, 50); }); }
+}
+
+function openDetail(id) {
+  const p = PRODUCTS[id];
+  if (!p) return;
+  currentProduct = p;
+  currentSel = defaultSel(p);
+
+  renderDetailInfo();
+  renderDetailImages(true);
+  document.getElementById('detail-info').scrollTop = 0;
 
   nav('detail');
-
-  // Align ENQUIRE with first image bottom after image loads
-  const fi = document.querySelector('#page-detail .detail-img:first-child img');
-  if (fi) {
-    if (fi.complete) { setTimeout(alignEnquire, 50); }
-    else { fi.addEventListener('load', function() { setTimeout(alignEnquire, 50); }); }
-  }
+  watchFirstImage();
 }
 
 function alignEnquire() {
+  // the button now sits under the price, so no bottom alignment is needed
   const detailLeft = document.querySelector('#page-detail .detail-left');
-  if (!detailLeft) return;
-  if (window.innerWidth <= 1300) {
-    detailLeft.style.paddingBottom = '';
-    return;
-  }
-  const firstImg = document.querySelector('#page-detail .detail-img:first-child');
-  if (!firstImg) return;
-  detailLeft.style.paddingBottom = '';
-  const imgBottom = firstImg.getBoundingClientRect().bottom;
-  const leftBottom = detailLeft.getBoundingClientRect().bottom;
-  const needed = Math.max(24, leftBottom - imgBottom);
-  detailLeft.style.paddingBottom = needed + 'px';
+  if (detailLeft) detailLeft.style.paddingBottom = '';
 }
 
 window.addEventListener('resize', function() {
@@ -1106,7 +1654,7 @@ function submitEnquire(e) {
   btn.style.pointerEvents = 'none';
 
   const params = {
-    product:    currentProduct ? currentProduct.name : '',
+    product:    currentProduct ? (currentProduct.preorder ? 'PRE-ORDER: ' : '') + enquiryProductLine(currentProduct) : '',
     first_name: document.getElementById('eq-first').value.trim(),
     last_name:  document.getElementById('eq-last').value.trim(),
     email:      email,
@@ -1127,6 +1675,43 @@ function submitEnquire(e) {
     });
 }
 
+
+// ── Event sign-up → Shopify (Netlify function), with an e-mail copy as backup ──
+function submitEvent(e) {
+  e.preventDefault();
+  const val = id => document.getElementById(id).value.trim();
+  const btn = document.getElementById('ev-btn');
+  const data = {
+    firstName: val('ev-first'), lastName: val('ev-last'), email: val('ev-email'), phone: val('ev-phone'),
+    interests: Array.from(document.querySelectorAll('input[name="ev-int"]:checked')).map(x => x.value),
+    website: val('ev-website')
+  };
+  btn.textContent = '...';
+  btn.disabled = true;
+
+  const shop = fetch('/.netlify/functions/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => j.ok ? j : Promise.reject(j));
+  const mail = data.website ? Promise.resolve() : emailjs.send(EJ_SERVICE, EJ_TEMPLATE, {
+    product: 'EVENT SIGN-UP (newsletter)', first_name: data.firstName, last_name: data.lastName,
+    email: data.email, phone: data.phone, size: '', message: 'Interested in: ' + (data.interests.join(', ') || '-')
+  });
+
+  Promise.allSettled([shop, mail]).then(results => {
+    btn.textContent = 'Submit';
+    btn.disabled = false;
+    if (results.every(r => r.status === 'rejected')) {
+      alert('Something went wrong. Please try again.');
+      return;
+    }
+    const form = document.getElementById('ev-form');
+    const done = document.getElementById('ev-success');
+    form.reset();
+    form.style.display = 'none';
+    done.style.display = 'block';
+    setTimeout(() => { done.style.display = 'none'; form.style.display = ''; }, 6000);
+  });
+}
 
 // ── Newsletter submit → Google Sheets via Apps Script ──────────────────────
 function submitNewsletter(e) {
@@ -1156,6 +1741,9 @@ function submitNewsletter(e) {
   });
 }
 
+
+// Direct link to the sign-up page (used by the QR code). Runs once the whole page is parsed.
+document.addEventListener('DOMContentLoaded', () => { if (location.hash === '#event') nav('event', false); });
 
 </script>
 
