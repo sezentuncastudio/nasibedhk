@@ -334,11 +334,18 @@
   .split-pair { display:grid; grid-template-columns:1fr 1fr; height:460px; }
   .split-half { overflow:hidden; background:#3a2a22; }
   .split-half img { width:100%; height:100%; object-fit:cover; }
-  .about-dafne { display:block; width:100%; height:auto; margin:18px 0 26px; }
-  .craft-pair { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:80px 0 48px; }
-  .about-block.about-gap { margin-top:150px; }
+  .about-dafne { display:block; width:min(440px,100%); height:auto; margin:28px auto 40px; }
+  /* edge to edge: first photo touches the left of the screen, second the right */
+  .craft-pair { display:flex; justify-content:space-between; align-items:flex-start; width:100vw; margin:220px 0 90px calc(50% - 50vw); }
+  .about-block.about-gap { margin-top:180px; }
+  @media (max-width:700px) {
+    .about-block.about-gap { margin-top:160px; }
+    .about-dafne { width:74%; margin:36px auto 52px; }
+    .craft-pair { margin-top:170px; margin-bottom:96px; }
+    .craft-pair img { width:47vw; }
+  }
   .craft-pair + .about-block { margin-top:0; }
-  .craft-pair img { display:block; width:100%; aspect-ratio:2/3; object-fit:cover; }
+  .craft-pair img { display:block; width:46vw; aspect-ratio:2/3; object-fit:cover; }
   .split-ph { width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:9.7px;color:rgba(255,255,255,0.2); }
 
   /* ══ CONTACT ══ */
@@ -579,11 +586,11 @@
 <div id="page-collections" class="page">
   <div class="collections-split">
     <div class="coll-half" role="link" tabindex="0" onclick="nav('ciy')" onkeydown="if(event.key==='Enter')this.click()">
-      <img src="collections-ciy.webp" alt="ÇİY">
+      <img src="collections-ciy-2.webp" alt="ÇİY">
       <div class="coll-label">ÇİY</div>
     </div>
     <div class="coll-half" role="link" tabindex="0" onclick="nav('products')" onkeydown="if(event.key==='Enter')this.click()">
-      <img src="grid-link-necklace-ruby.webp" alt="KÖK">
+      <img src="link-bracelet-1.webp" alt="KÖK">
       <div class="coll-label">KÖK</div>
     </div>
   </div>
