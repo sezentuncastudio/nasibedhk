@@ -507,6 +507,7 @@
     .collections-split { grid-template-columns:1fr; grid-template-rows:1fr 1fr; }
     .coll-half { margin:-0.5px 0; }
     .coll-label { font-size:10.6px; }
+    .coll-half:first-child img { object-position:50% calc(50% + 20px); } /* keeps the ÇİY hooks clear of the logo */
     .ciy-intro { padding-bottom:44px; }
 
     /* About — tek görsel */
@@ -591,7 +592,7 @@
       <div class="coll-label">ÇİY</div>
     </div>
     <div class="coll-half" role="link" tabindex="0" onclick="nav('products')" onkeydown="if(event.key==='Enter')this.click()">
-      <img src="collections-kok-centered.webp" alt="KÖK">
+      <img src="collections-kok-chunky.webp" alt="KÖK">
       <div class="coll-label">KÖK</div>
     </div>
   </div>
@@ -1023,7 +1024,7 @@
 <script>
 // ── Hero image ──
 const isMobile = window.innerWidth <= 768;
-document.getElementById('hero-bg').style.backgroundImage = isMobile ? "url(home-hero-mobile-centered.webp)" : "url(home-hero-centered.webp)";
+document.getElementById('hero-bg').style.backgroundImage = isMobile ? "url(home-hero-mobile-raised.webp)" : "url(home-hero-centered.webp)";
 
 
 // ── Menu toggle ──
