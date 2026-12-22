@@ -37,11 +37,13 @@ export default async (req) => {
     if (!/^[^\s@"]+@[^\s@"]+\.[^\s@"]+$/.test(email)) return reply(400, { ok: false });
     const phone = clean(b.phone, 30);
     const interests = (Array.isArray(b.interests) ? b.interests : []).slice(0, 10).map(x => clean(x, 40)).filter(Boolean);
+    const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 40).map(x => clean(x, 80)).filter(Boolean);
+    const notes = clean(b.notes, 600);
     const tags = ['newsletter', 'event', ...interests];
     const consent = { marketingState: 'SUBSCRIBED', marketingOptInLevel: 'SINGLE_OPT_IN', consentUpdatedAt: new Date().toISOString() };
     const input = {
       email, firstName: clean(b.firstName), lastName: clean(b.lastName), tags,
-      note: `Event sign-up. Phone: ${phone}. Interested in: ${interests.join(', ') || '-'}`,
+      note: `Event sign-up. Phone: ${phone}. Pieces: ${pieces.join('; ') || '-'}. Interested in: ${interests.join(', ') || '-'}. Notes: ${notes || '-'}`,
       emailMarketingConsent: consent
     };
     let e164 = phone.replace(/[\s()-]/g, '');
