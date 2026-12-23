@@ -196,7 +196,7 @@
   .detail-left h3 { font-size:11.4px; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; margin-bottom:10px; }
   .detail-left p { font-size:11.4px; line-height:1.7; margin-bottom:16px; }
   .detail-left .label { font-size:8.8px; letter-spacing:0.14em; text-transform:uppercase; opacity:0.5; margin-bottom:3px; margin-top:4px; }
-  .detail-left .price { font-size:13.2px; margin:12px 0 2px; }
+  .detail-left .price { font-size:13.2px; margin:40px 0 2px; }
   .detail-left .price-vat { font-size:8.8px; letter-spacing:0.1em; opacity:0.45; margin-bottom:4px; }
   .detail-left .note { font-size:9.7px; line-height:1.55; opacity:0.48; margin-top:6px; margin-bottom:16px; }
   .detail-links { display:flex; flex-direction:column; gap:9px; margin-top:28px; margin-bottom:30px; }
@@ -304,7 +304,11 @@
   .sizing summary::after { content:'+'; font-size:12px; line-height:1; }
   .sizing[open] summary::after { content:'–'; }
   .detail-left .sizing p { margin:4px 0 0; }
-  .detail-left .enquire-cta + .note { margin:20px 0 0; }
+  .detail-left .enquire-cta + .note { margin:44px 0 0; }
+  .sz { display:block; margin-top:12px; }
+  .sz-h { display:block; opacity:0.6; }
+  .sz-row { display:block; margin-top:7px; line-height:1.55; }
+  .sz-row span { display:block; opacity:0.6; }
 
   /* ══ ABOUT ══ */
   #page-about { padding-top:69px; flex-direction:column; align-items:center; text-align:center; }
@@ -1297,6 +1301,12 @@ const ringOption = { key:'size', label:'Ring size', choices:['53', '54', '55'] }
 const BRACELET_SIZING = 'Petite: 12.5–14 cm<br>Regular: 14–15.5 cm<br>Large: 15.5–17 cm<br>Sizing refers to wrist circumference. Bespoke sizing available upon request.';
 const braceletSize = { key:'size', label:'Size', choices:['Petite', 'Regular', 'Large'] };
 
+const puddleSizing = outer => '<span class="sz-h">Outer dimensions (Regular)</span>Approx. ' + outer
+  + '<span class="sz"><span class="sz-h">Inner dimensions</span>'
+  + [['Petite', '5 × 4.2', '12.5–14'], ['Regular', '5.5 × 4.5', '14–15.5'], ['Large', '6 × 5', '15.5–17']]
+      .map(([n, inner, wrist]) => '<span class="sz-row">' + n + ' — ' + inner + ' cm<span>Wrist ' + wrist + ' cm</span></span>').join('')
+  + '</span><span class="sz">All inner dimensions are approximate.</span><span class="sz">Bespoke sizing available upon request.</span>';
+
 function puddleBracelet(o) {
   const dia = s => s.diamonds !== 'Without diamonds';
   return {
@@ -1305,7 +1315,7 @@ function puddleBracelet(o) {
     material: s => 'Rosewood' + (dia(s) ? ', ' : ' and ') + o.gold + (dia(s) ? ' and white diamonds.' : '.'),
     details: s => (dia(s) ? ['Set with approximately ' + o.stones + ' white diamonds, totalling approximately ' + o.ct + ' ct.'] : [])
       .concat('Hinged opening with a push-button clasp.'),
-    sizing: BRACELET_SIZING,
+    sizing: puddleSizing(o.outer),
     note: s => 'Each piece of rosewood is individually hand-carved and may vary slightly in shape, colour and grain.' + (dia(s) ? CARAT : ''),
     price: s => dia(s) ? o.withDiamonds : o.withoutDiamonds,
     gridPrice: o.withoutDiamonds + ' – ' + o.withDiamonds,
@@ -1461,22 +1471,22 @@ Object.assign(PRODUCTS, {
     care: 'II', vat: false
   },
   'thin-puddle-bracelet': puddleBracelet({
-    name: 'Thin Puddle Bracelet, Yellow Gold', gold: YELLOW, stones: 50, ct: '0.34',
+    name: 'Thin Puddle Bracelet, Yellow Gold', outer: '6.6 × 6 cm', gold: YELLOW, stones: 50, ct: '0.34',
     withoutDiamonds: '$7,500', withDiamonds: '$10,500',
     imgs: imgSet('thin-puddle-yellow', 2)
   }),
   'thin-puddle-bracelet-white': puddleBracelet({
-    name: 'Thin Puddle Bracelet, White Gold', gold: WHITE, stones: 50, ct: '0.34',
+    name: 'Thin Puddle Bracelet, White Gold', outer: '6.6 × 6 cm', gold: WHITE, stones: 50, ct: '0.34',
     withoutDiamonds: '$7,500', withDiamonds: '$10,500',
     imgs: ['ciy-thin-puddle-white-3.webp', 'ciy-puddle-white-pair-1.webp', 'ciy-thin-puddle-white-1.webp', 'ciy-thin-puddle-white-2.webp']
   }),
   'thick-puddle-bracelet': puddleBracelet({
-    name: 'Thick Puddle Bracelet, Yellow Gold', gold: YELLOW, stones: 45, ct: '0.37',
+    name: 'Thick Puddle Bracelet, Yellow Gold', outer: '6.3 × 6 cm', gold: YELLOW, stones: 45, ct: '0.37',
     withoutDiamonds: '$8,500', withDiamonds: '$12,000',
     imgs: imgList('thick-puddle-yellow', [1, 4, 2, 3])
   }),
   'thick-puddle-bracelet-white': puddleBracelet({
-    name: 'Thick Puddle Bracelet, White Gold', gold: WHITE, stones: 45, ct: '0.37',
+    name: 'Thick Puddle Bracelet, White Gold', outer: '6.3 × 6 cm', gold: WHITE, stones: 45, ct: '0.37',
     withoutDiamonds: '$8,500', withDiamonds: '$12,000',
     imgs: ['ciy-thick-puddle-white-1.webp', 'ciy-puddle-white-pair-1.webp', 'ciy-thick-puddle-white-2.webp', 'ciy-thick-puddle-white-3.webp']
   }),
