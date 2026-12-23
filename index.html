@@ -588,6 +588,7 @@
   const GAS_URL = 'https://script.google.com/macros/s/AKfycby0ypZVO5npm6u2LBmKhwczZGddfOzuofJ6UXdDCFMY6Shfkz-ZQsoa1y2C3FIwEUwz/exec';
   const EJ_TEMPLATE = 'template_l71vveb';
   const EJ_PUBLIC   = '7dHM_c-SGP0qArUTF';
+  const SHEET_URL   = 'https://script.google.com/macros/s/AKfycbwmTi7QhdotT8vrizbPOEgwEiclwbuKBDIa6_Yet_o7ZvmBY4Q2WCHEpcsT-IQd6f8/exec';
   emailjs.init({ publicKey: EJ_PUBLIC });
 </script>
 </head>
@@ -819,6 +820,11 @@
       <div class="eq-submit"><button id="ev-btn" type="submit">Submit</button></div>
     </form>
       <div id="ev-success">Thank you for joining us.</div>
+      <!-- Netlify reads this form at deploy time to keep the product enquiries -->
+      <form name="enquiry" data-netlify="true" netlify-honeypot="website" hidden>
+        <input name="product"><input name="first-name"><input name="surname"><input name="email" type="email">
+        <input name="phone"><input name="size"><textarea name="message"></textarea><input name="website">
+      </form>
       <!-- Netlify reads this form at deploy time to collect the sign-ups -->
       <form name="event-signup" data-netlify="true" netlify-honeypot="website" hidden>
         <input name="first-name"><input name="surname"><input name="email" type="email"><input name="phone">
@@ -1781,7 +1787,29 @@ function submitEnquire(e) {
     message:    document.getElementById('eq-message').value.trim(),
   };
 
-  emailjs.send(EJ_SERVICE, EJ_TEMPLATE, params)
+  // Netlify Forms keeps the enquiry even when the e-mail service fails
+  const saved = fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      'form-name': 'enquiry', product: params.product,
+      'first-name': params.first_name, surname: params.last_name,
+      email: params.email, phone: params.phone, size: params.size, message: params.message,
+    }).toString(),
+  }).then(r => { if (!r.ok) throw new Error('form ' + r.status); });
+  // Copy into the shared Google Sheet (response is opaque, so it is not counted)
+  fetch(SHEET_URL, {
+    method: 'POST', mode: 'no-cors',
+    body: new URLSearchParams({
+      'first-name': params.first_name, surname: params.last_name,
+      email: params.email, phone: params.phone,
+      pieces: params.product, interests: 'ÜRÜN TALEBİ (Enquire)',
+      notes: [params.size && 'Size: ' + params.size, params.message].filter(Boolean).join(' · '),
+    }),
+  }).catch(() => {});
+  const mail = emailjs.send(EJ_SERVICE, EJ_TEMPLATE, params);
+
+  Promise.any([saved, mail])
     .then(() => {
       document.getElementById('eq-grid').style.display = 'none';
       document.getElementById('eq-success').style.display = 'block';
@@ -1828,7 +1856,7 @@ function submitEvent(e) {
       pieces: data.pieces.join('; '), interests: data.interests.join(', '), notes: data.notes, website: data.website
     }).toString()
   }).then(r => r.ok ? r : Promise.reject(r.status));
-  const sheet = fetch('https://script.google.com/macros/s/AKfycbwmTi7QhdotT8vrizbPOEgwEiclwbuKBDIa6_Yet_o7ZvmBY4Q2WCHEpcsT-IQd6f8/exec', {
+  const sheet = fetch(SHEET_URL, {
     method: 'POST', mode: 'no-cors',
     body: new URLSearchParams({
       'first-name': data.firstName, surname: data.lastName, email: data.email, phone: data.phone,
