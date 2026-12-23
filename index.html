@@ -436,6 +436,43 @@
     .sheet-close { position:absolute; right:24px; top:36px; margin-top:0; text-align:left; }
     .sheet { max-height:90vh; }
   }
+  /* ══ EVENT SIGN-UP (laid out like the contact sheet) ══ */
+  .ev-sheet { display:grid; grid-template-columns:minmax(0,420px) minmax(0,420px); column-gap:40px; justify-content:center; padding:68px 40px; letter-spacing:0.07em; font-weight:300; }
+  .ev-sheet * { font-weight:300; }
+  .ev-photo { display:block; width:100%; aspect-ratio:420/621; object-fit:cover; }
+  .ev-logo { display:block; cursor:pointer; margin-bottom:64px; }
+  .ev-logo svg { height:14px; width:auto; display:block; }
+  .ev-title { font-size:14px; margin:0 0 22px; }
+  .ev-intro { font-size:13px; line-height:1.75; margin:0 0 30px; }
+  .ev-sheet .eq-field { margin-bottom:12px; }
+  .ev-sheet .eq-field input { font-size:16px; letter-spacing:0.05em; }
+  .ev-group { grid-column:1/-1; margin:14px 0 10px; }
+  .ev-q { display:block; font-size:12.4px; margin-bottom:12px; }
+  .ev-check { display:flex; align-items:center; gap:12px; font-size:12.4px; padding:6px 0; cursor:pointer; }
+  .ev-check input { -webkit-appearance:none; appearance:none; flex:none; width:15px; height:15px; margin:0; border:0.5px solid var(--brown); cursor:pointer; }
+  .ev-check input:checked { background:var(--brown); box-shadow:inset 0 0 0 3px #fff; }
+  #ev-notes::placeholder { color:rgba(124,105,94,0.45); font-size:12.4px; }
+  #ev-notes { width:100%; background:transparent; border:none; border-bottom:0.5px solid rgba(124,105,94,0.25); outline:none; resize:vertical; font-family:'Inter',sans-serif; font-size:16px; color:var(--brown); }
+  .event-consent { grid-column:1/-1; font-size:10.6px; line-height:1.7; margin:0; }
+  .event-hp { position:absolute; left:-9999px; }
+  .ev-sheet .eq-submit { justify-content:flex-start; margin-top:30px; }
+  .ev-sheet .eq-submit button { letter-spacing:0.32em; padding-left:0; padding-right:0; }
+  #ev-success { display:none; font-size:13px; padding:20px 0; }
+  .ev-label { font-size:11px; letter-spacing:0.5em; text-transform:uppercase; margin:0 0 22px; }
+  .ev-contact { align-self:end; font-size:13px; line-height:1.55; padding-top:64px; }
+  .ev-contact a, .ev-qr a { color:inherit; text-decoration:none; }
+  .ev-qr { align-self:end; padding-top:64px; }
+  .ev-qr a { display:block; font-size:11px; margin-bottom:16px; }
+  /* negative margins cancel the QR's white border, so its squares line up with the text column and the last contact line */
+  .ev-qr img { display:block; width:184px; height:184px; margin:0 0 -11px -16px; }
+  @media (max-width:820px) {
+    .ev-sheet { grid-template-columns:minmax(0,420px); padding:40px 24px 60px; }
+    .ev-head { order:-1; }
+    .ev-logo { margin-bottom:40px; }
+    .ev-photo { aspect-ratio:4/3; margin-top:48px; }
+    .ev-qr { display:none; }
+  }
+
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
@@ -571,6 +608,53 @@
 <!-- ════════════════════════════════
      CONTACT
 ════════════════════════════════ -->
+<div id="page-event" class="page">
+  <div class="ev-sheet">
+    <img class="ev-photo" src="about-craft-2.webp" alt="Acorn earrings on the workbench">
+    <div class="ev-head">
+      <a class="ev-logo" onclick="nav('home')" aria-label="NASIBE DHK"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668.29 56.01" style="height:13px;width:auto;display:block;"><g style="fill:currentColor;"><path d="M37.67,33.48v2.09c0,.68.02,1.38.08,2.09l.23,3.8L14.99,1.37H0v53.27h9.97V15.75c-.05-.71-.1-1.43-.15-2.17-.05-.73-.1-1.53-.15-2.4l24.88,43.45h13.09V1.37h-9.97v32.11Z"/><path d="M78,1.37l-21.92,53.27h10.65l5.37-14.53h22.7l5.34,14.53h11.19L89.41,1.37h-11.41ZM75.22,31.66l6.12-16.59c.2-.51.39-1.01.57-1.52.18-.51.37-1.01.57-1.52.2-.51.38-1.01.53-1.52.15-.51.33-1.04.53-1.6.2.61.38,1.21.53,1.79.15.58.33,1.18.53,1.79.15.41.3.83.46,1.26.15.43.33.88.53,1.33l6.09,16.59h-16.48Z"/><path d="M152.61,26.33c-2.21-1.27-4.76-2.18-7.65-2.74l-8.98-1.75c-3.04-.61-5.3-1.38-6.77-2.32-1.47-.94-2.21-2.37-2.21-4.3,0-1.42.44-2.64,1.33-3.65.89-1.01,2.1-1.79,3.65-2.32,1.55-.53,3.28-.8,5.21-.8,2.54,0,4.67.41,6.39,1.22,1.72.81,3.01,1.9,3.84,3.27s1.31,2.89,1.41,4.57h10.35c-.2-3.5-1.15-6.56-2.85-9.17-1.7-2.61-4.12-4.65-7.27-6.13-3.15-1.47-6.9-2.21-11.26-2.21-3.96,0-7.52.69-10.69,2.05-3.17,1.37-5.64,3.27-7.42,5.71-1.78,2.44-2.66,5.2-2.66,8.29,0,4.06,1.37,7.37,4.11,9.93,2.74,2.56,6.34,4.27,10.81,5.14l9.06,1.75c2.94.56,5.14,1.43,6.58,2.62,1.45,1.19,2.17,2.78,2.17,4.76,0,1.67-.46,3.06-1.37,4.15-.91,1.09-2.17,1.89-3.77,2.4-1.6.51-3.44.76-5.52.76-2.39,0-4.58-.43-6.58-1.29-2-.86-3.64-2.13-4.91-3.8-1.27-1.67-1.98-3.7-2.13-6.09h-10.35c.3,3.96,1.41,7.42,3.31,10.39s4.58,5.25,8.03,6.85,7.51,2.4,12.18,2.4,8.28-.74,11.45-2.21c3.17-1.47,5.58-3.5,7.23-6.09,1.65-2.59,2.47-5.55,2.47-8.9,0-2.84-.65-5.31-1.94-7.42-1.29-2.1-3.04-3.79-5.25-5.06Z"/><polygon points="171.9 9.82 171.9 46.19 171.9 54.64 181.87 54.64 181.87 46.19 181.87 9.82 181.87 1.37 171.9 1.37 171.9 9.82"/><path d="M226.92,26.48c3.04-.81,5.53-2.18,7.46-4.11,1.93-1.93,2.89-4.44,2.89-7.53,0-4.62-1.66-8.02-4.98-10.2-3.32-2.18-7.72-3.27-13.2-3.27h-22.52v53.27h21.46c3.8,0,7.28-.51,10.43-1.52,3.14-1.01,5.67-2.66,7.57-4.95,1.9-2.28,2.85-5.22,2.85-8.83,0-3.4-1.08-6.2-3.23-8.41-2.16-2.21-5.06-3.69-8.71-4.45ZM206.37,9.82h11.49c3.15,0,5.45.53,6.92,1.6,1.47,1.07,2.21,2.61,2.21,4.64,0,1.47-.32,2.7-.95,3.69-.63.99-1.64,1.75-3.01,2.28s-3.09.8-5.17.8h-11.49v-13.01ZM226.08,44.25c-1.67,1.29-4.24,1.94-7.69,1.94h-12.02v-15.14h12.02c3.5,0,6.07.6,7.72,1.79,1.65,1.19,2.47,3.11,2.47,5.75,0,2.49-.84,4.38-2.51,5.67Z"/><polygon points="260.55 31.35 286.5 31.35 286.5 22.83 260.55 22.83 260.55 9.82 287.64 9.82 287.64 1.37 250.58 1.37 250.58 54.64 288.78 54.64 288.78 46.19 260.55 46.19 260.55 31.35"/><path d="M537.86,5.6c-4.21-2.05-9.31-3.08-15.29-3.08h-18.87v53.27h19.1c5.99,0,11.08-1.09,15.29-3.27,4.21-2.18,7.38-5.26,9.51-9.25s3.2-8.66,3.2-14.04c0-5.73-1.1-10.59-3.31-14.57-2.21-3.98-5.42-7-9.63-9.06ZM538.35,39.31c-1.5,2.71-3.63,4.73-6.39,6.05-2.77,1.32-6.05,1.98-9.85,1.98h-8.45V10.96h8.37c4.06,0,7.47.72,10.24,2.17,2.76,1.45,4.84,3.53,6.24,6.24,1.39,2.71,2.09,6,2.09,9.85s-.75,7.37-2.24,10.08Z"/><polygon points="597.29 24.28 572.71 24.28 572.71 2.52 562.74 2.52 562.74 55.79 572.71 55.79 572.71 32.73 597.29 32.73 597.29 55.79 607.26 55.79 607.26 2.52 597.29 2.52 597.29 24.28"/><path d="M668.29,55.79l-24.6-30.88,21.56-22.39h-12.71l-17.27,18.34c-.41.41-.79.81-1.14,1.22-.36.41-.69.79-.99,1.14-.25.3-.5.61-.72.91-.23.3-.44.61-.65.91V2.52h-9.82v53.27h9.82v-18.49l5.23-5.43,18.13,23.93h13.17Z"/></g></svg></a>
+      <p class="ev-title">Stay in touch</p>
+      <p class="ev-intro">Join the NASIBE newsletter and be the first to hear about new pieces, collections and events.</p>
+      <form id="ev-form" class="eq-grid" onsubmit="submitEvent(event)">
+      <div class="eq-field"><input id="ev-first" placeholder="Name" autocomplete="off" required></div>
+      <div class="eq-field"><input id="ev-last" placeholder="Surname" autocomplete="off" required></div>
+      <div class="eq-field full"><input id="ev-email" type="email" placeholder="E-mail" autocomplete="off" required></div>
+      <div class="eq-field full"><input id="ev-phone" type="tel" placeholder="Phone" autocomplete="off" required></div>
+      <div class="ev-group">
+        <span class="ev-q">Pieces of interest</span>
+        <label class="ev-check"><input type="checkbox" name="ev-piece" value="Jewellery">Jewellery</label>
+        <label class="ev-check"><input type="checkbox" name="ev-piece" value="The Moiree Bags">The Moiree Bags</label>
+        <label class="ev-check"><input type="checkbox" id="ev-all">All</label>
+      </div>
+      <div class="ev-group">
+        <span class="ev-q">I am interested in</span>
+        <label class="ev-check"><input type="checkbox" name="ev-int" value="Further information">Further information</label>
+        <label class="ev-check"><input type="checkbox" name="ev-int" value="Pre-ordering a piece">Pre-ordering a piece</label>
+        <label class="ev-check"><input type="checkbox" name="ev-int" value="A private appointment">A private appointment</label>
+        <label class="ev-check"><input type="checkbox" name="ev-int" value="Bespoke services">Bespoke services</label>
+      </div>
+      <div class="ev-group">
+        <label class="ev-q" for="ev-notes">Additional notes (optional)</label>
+        <textarea id="ev-notes" rows="2" maxlength="600" placeholder="Is there a particular piece you have in mind?"></textarea>
+      </div>
+      <input class="event-hp" id="ev-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="event-consent">By submitting, you agree to receive the NASIBE&nbsp;DHK newsletter. You can unsubscribe at any time. <a onclick="nav('privacy')" style="cursor:pointer;text-decoration:underline;">Privacy</a></p>
+      <div class="eq-submit"><button id="ev-btn" type="submit">Submit</button></div>
+    </form>
+      <div id="ev-success">Thank you for joining us.</div>
+    </div>
+    <div class="ev-contact">
+      <p class="ev-label">Contact</p>
+      Dafne Karkalem<br><a href="mailto:info@nasibedhk.com">info@nasibedhk.com</a><br><a href="https://www.instagram.com/nasibebydhk" target="_blank" rel="noopener">@nasibebydhk</a><br>www.nasibedhk.com<br>Istanbul, Türkiye
+    </div>
+    <div class="ev-qr">
+      <p class="ev-label">Newsletter</p>
+      <a href="https://www.nasibedhk.com/newsletter">www.nasibedhk.com/newsletter</a>
+      <img src="event-qr.png?v=2" alt="QR code to sign up on your own phone">
+    </div>
+  </div>
+</div>
+
 <div id="page-contact" class="page">
   <div class="contact-hero"><img src="contact-hero.webp" alt="Nasibe Contact"></div>
   <div class="contact-body">
@@ -800,7 +884,7 @@ document.addEventListener('click', function(e) {
 // ── Page router ──
 const pageMap = {
   home:'page-home', products:'page-products', detail:'page-detail',
-  about:'page-about', contact:'page-contact', privacy:'page-privacy', terms:'page-terms',
+  about:'page-about', event:'page-event', contact:'page-contact', privacy:'page-privacy', terms:'page-terms',
   deliveryReturns:'page-delivery-returns'
 };
 
@@ -812,7 +896,10 @@ function nav(name, pushHistory) {
   const amblem = document.getElementById('amblem-container');
   if (amblem) amblem.style.display = (name === 'products' || name === 'contact' || name === 'detail') ? 'block' : 'none';
   const gNav = document.getElementById('global-nav');
-  if (gNav) gNav.classList.toggle('on-home', name === 'home');
+  if (gNav) {
+    gNav.classList.toggle('on-home', name === 'home');
+    gNav.style.display = name === 'event' ? 'none' : '';
+  }
   const cr = document.querySelector('.inner-copyright');
   if (cr) {
     cr.classList.toggle('on-light', name !== 'home');
@@ -837,7 +924,7 @@ window.addEventListener('popstate', function(e) {
 });
 
 // Set initial history state so back button works from first page
-history.replaceState({ page: 'home' }, '', window.location.href);
+history.replaceState({ page: location.hash === '#event' ? 'event' : 'home' }, '', window.location.href);
 
 // ── Sheets ──
 function openSheet(name) {
@@ -1128,6 +1215,53 @@ function submitEnquire(e) {
 }
 
 
+// ── Sign-up form: "All" ticks every piece category ──
+document.addEventListener('change', e => {
+  const boxes = Array.from(document.querySelectorAll('input[name="ev-piece"]'));
+  const all = document.getElementById('ev-all');
+  if (e.target === all) boxes.forEach(x => x.checked = all.checked);
+  else if (boxes.includes(e.target)) all.checked = boxes.every(x => x.checked);
+});
+
+// ── Event sign-up → Shopify (Netlify function), with an e-mail copy as backup ──
+function submitEvent(e) {
+  e.preventDefault();
+  const val = id => document.getElementById(id).value.trim();
+  const btn = document.getElementById('ev-btn');
+  const checked = name => Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(x => x.value);
+  const data = {
+    firstName: val('ev-first'), lastName: val('ev-last'), email: val('ev-email'), phone: val('ev-phone'),
+    interests: checked('ev-int'),
+    pieces: checked('ev-piece'), notes: val('ev-notes'),
+    website: val('ev-website')
+  };
+  btn.textContent = '...';
+  btn.disabled = true;
+
+  const shop = fetch('/.netlify/functions/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => j.ok ? j : Promise.reject(j));
+  const mail = data.website ? Promise.resolve() : emailjs.send(EJ_SERVICE, EJ_TEMPLATE, {
+    product: 'EVENT SIGN-UP (newsletter)', first_name: data.firstName, last_name: data.lastName,
+    email: data.email, phone: data.phone, size: '', message: `Pieces: ${data.pieces.join('; ') || '-'} | Interested in: ${data.interests.join(', ') || '-'} | Notes: ${data.notes || '-'}`
+  });
+
+  Promise.allSettled([shop, mail]).then(results => {
+    btn.textContent = 'Submit';
+    btn.disabled = false;
+    if (results.every(r => r.status === 'rejected')) {
+      alert('Something went wrong. Please try again.');
+      return;
+    }
+    const form = document.getElementById('ev-form');
+    const done = document.getElementById('ev-success');
+    form.reset();
+    form.style.display = 'none';
+    done.style.display = 'block';
+    setTimeout(() => { done.style.display = 'none'; form.style.display = ''; }, 6000);
+  });
+}
+
 // ── Newsletter submit → Google Sheets via Apps Script ──────────────────────
 function submitNewsletter(e) {
   e.preventDefault();
@@ -1156,6 +1290,9 @@ function submitNewsletter(e) {
   });
 }
 
+
+// Direct link to the sign-up page (used by the QR code). Runs once the whole page is parsed.
+document.addEventListener('DOMContentLoaded', () => { if (location.hash === '#event') nav('event', false); });
 
 </script>
 
