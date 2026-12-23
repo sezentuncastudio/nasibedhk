@@ -66,6 +66,8 @@
     cursor:pointer; transition:opacity 0.2s;
   }
   .home-nav-links a:hover { opacity:1; }
+  @media (min-width:769px) and (max-width:900px) { .home-nav-links { gap:26px; } }
+  @media (min-width:901px) and (max-width:1000px) { .home-nav-links { gap:40px; } }
   .home-copyright { font-size:9px; letter-spacing:0.06em; color:rgba(255,255,255,0.4); padding-bottom:10px; }
   .home-copyright a { color:rgba(255,255,255,0.4); text-decoration:none; margin:0 8px; }
   .inner-copyright {
@@ -201,14 +203,16 @@
   .detail-left .note { font-size:9.7px; line-height:1.55; opacity:0.48; margin-top:6px; margin-bottom:16px; }
   .detail-links { display:flex; flex-direction:column; gap:9px; margin-top:28px; margin-bottom:30px; }
   .detail-opts { margin-top:14px; }
+  .info-link { display:block; }
+  .info-link::after { content:"+"; margin-left:8px; }
+  .info-link + .detail-opts { margin-top:26px; }
   .detail-left .enquire-cta { width:fit-content; margin-top:12px; }
   .detail-left .detail-links + .hand-crafted { margin-top:0; }
   .detail-link {
     font-size:10.6px; letter-spacing:0.04em; color:var(--brown);
-    text-decoration:underline; text-underline-offset:3px;
-    cursor:pointer; width:fit-content; opacity:0.65; transition:opacity 0.2s;
+    cursor:pointer; width:fit-content; opacity:0.85; transition:opacity 0.3s;
   }
-  .detail-link:hover { opacity:1; }
+  .detail-link:hover { opacity:0.4; }
   .hand-crafted { font-size:8.8px; letter-spacing:0.22em; text-transform:uppercase; opacity:0.4; margin-bottom:20px; margin-top:auto; }
   .enquire-cta {
     font-size:9.7px; letter-spacing:0.22em; text-transform:uppercase;
@@ -262,6 +266,12 @@
   }
 
   .coll-label.on-egg { color:#2c1c14; }
+  /* ÇİY cover: the label sits on the middle of the stone */
+  .coll-half:first-child { container-type:size; }
+  .coll-half img.ciy-cover {
+    inset:auto; left:50%; top:50%; height:auto; max-width:none;
+    width:max(108.7cqw, 81.6cqh); transform:translate(-46%,-50%);
+  }
 
   /* ══ BESPOKE / RETAILERS ══ */
   #page-bespoke, #page-retailers { padding-top:69px; }
@@ -297,20 +307,12 @@
   .opt:hover { opacity:0.8; }
   .opt.sel { opacity:1; border-bottom-color:currentColor; }
 
-  /* Material, Details and Sizing open on tap */
-  .acc { margin-bottom:6px; }
-  .acc[open] { margin-bottom:14px; }
-  .acc + .detail-opts { margin-top:26px; }
-  .detail-left .acc summary { display:flex; align-items:center; gap:8px; width:fit-content; padding:5px 0; margin:0; cursor:pointer; list-style:none; opacity:0.7; }
-  .acc summary::-webkit-details-marker { display:none; }
-  .acc summary::after { content:'+'; font-size:12px; line-height:1; }
-  .acc[open] summary::after { content:'–'; }
-  .detail-left .acc p { margin:4px 0 0; }
   .detail-left .enquire-cta + .note { margin:44px 0 0; }
   .sz { display:block; margin-top:12px; }
   .sz-h { display:block; opacity:0.6; }
-  .sz-row { display:block; margin-top:7px; line-height:1.55; }
-  .sz-row span { display:block; opacity:0.6; }
+  .sz-table { display:grid; justify-content:start; column-gap:36px; margin-top:4px; }
+  .sz-table span { white-space:nowrap; }
+  @media (max-width:420px) { .sz-table { column-gap:18px; } }
 
   /* ══ ABOUT ══ */
   #page-about { padding-top:69px; flex-direction:column; align-items:center; text-align:center; }
@@ -400,11 +402,13 @@
   .ev-sheet .eq-field input { font-size:16px; letter-spacing:0.05em; }
   .ev-group { grid-column:1/-1; margin:14px 0 10px; }
   .ev-q { display:block; font-size:12.4px; margin-bottom:12px; }
-  .ev-check { display:flex; align-items:center; gap:12px; font-size:12.4px; padding:6px 0; cursor:pointer; }
-  .ev-check input { -webkit-appearance:none; appearance:none; flex:none; width:15px; height:15px; margin:0; border:0.5px solid var(--brown); cursor:pointer; }
-  .ev-check input:checked { background:var(--brown); box-shadow:inset 0 0 0 3px #fff; }
   #ev-notes::placeholder { color:rgba(124,105,94,0.45); font-size:12.4px; }
   #ev-notes { width:100%; background:transparent; border:none; border-bottom:0.5px solid rgba(124,105,94,0.25); outline:none; resize:vertical; font-family:'Inter',sans-serif; font-size:16px; color:var(--brown); }
+  .ev-box { display:inline-block; margin:0 6px 8px 0; cursor:pointer; }
+  .ev-box input { position:absolute; opacity:0; }
+  .ev-box i { display:inline-block; font-style:normal; font-size:12.4px; padding:7px 12px; border:0.5px solid rgba(124,105,94,0.35); }
+  .ev-box input:checked + i { background:var(--brown); color:#fff; }
+  .ev-box input:focus-visible + i { outline:1px solid var(--brown); outline-offset:2px; }
   .event-consent { grid-column:1/-1; font-size:10.6px; line-height:1.7; margin:0; }
   .event-hp { position:absolute; left:-9999px; }
   .ev-sheet .eq-submit { justify-content:flex-start; margin-top:30px; }
@@ -442,8 +446,8 @@
   #page-trajectory p { font-size:12.3px; opacity:0.6; max-width:440px; margin:0 auto; line-height:1.65; }
 
   /* ══ BOTTOM SHEET ══ */
-  .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.06); z-index:300; align-items:flex-end; }
-  .overlay.open { display:flex; }
+  .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0); transition:background-color 0.45s ease; z-index:300; align-items:flex-end; }
+  .overlay.open { display:flex; background:rgba(0,0,0,0.06); }
   .sheet {
     background:var(--white); width:100%; max-height:78vh; overflow-y:auto;
     transform:translateY(100%); transition:transform 0.42s cubic-bezier(0.32,0.72,0,1);
@@ -534,7 +538,6 @@
     .collections-split { grid-template-columns:1fr; grid-template-rows:1fr 1fr; }
     .coll-half { margin:-0.5px 0; }
     .coll-label { font-size:10.6px; }
-    .coll-half:first-child img { object-position:50% calc(50% + 20px); } /* keeps the ÇİY piece clear of the logo */
     .ciy-intro { padding-bottom:44px; }
 
     /* About — tek görsel */
@@ -615,7 +618,7 @@
 <div id="page-collections" class="page">
   <div class="collections-split">
     <div class="coll-half" role="link" tabindex="0" onclick="nav('ciy')" onkeydown="if(event.key==='Enter')this.click()">
-      <img src="collections-ciy-ring.webp" alt="ÇİY">
+      <img class="ciy-cover" src="collections-ciy-stone.webp" alt="ÇİY">
       <div class="coll-label">ÇİY</div>
     </div>
     <div class="coll-half" role="link" tabindex="0" onclick="nav('products')" onkeydown="if(event.key==='Enter')this.click()">
@@ -767,7 +770,7 @@
      BESPOKE
 ════════════════════════════════ -->
 <div id="page-bespoke" class="page">
-  <div class="bespoke-img"><img src="ciy-diamond-acorn-earrings-3.webp" alt="NASIBE Bespoke"></div>
+  <div class="bespoke-img"><img src="bespoke-arbutus.webp" alt="NASIBE Bespoke"></div>
   <div class="text-center" style="padding-top:0;">
     <h2 class="big">Bespoke</h2>
     <p>NASIBE offers a bespoke service for those wishing to create a piece of their own. Whether a variation of an existing NASIBE design or an entirely new piece, each commission is developed individually with Dafne.</p>
@@ -796,16 +799,16 @@
       <div class="eq-field full"><input id="ev-phone" type="tel" placeholder="Phone" autocomplete="off" required></div>
       <div class="ev-group">
         <span class="ev-q">Pieces of interest</span>
-        <label class="ev-check"><input type="checkbox" name="ev-piece" value="Jewellery">Jewellery</label>
-        <label class="ev-check"><input type="checkbox" name="ev-piece" value="The Moiree Bags">The Moiree Bags</label>
-        <label class="ev-check"><input type="checkbox" id="ev-all">All</label>
+        <label class="ev-box"><input type="checkbox" name="ev-piece" value="Jewellery"><i>Jewellery</i></label>
+        <label class="ev-box"><input type="checkbox" name="ev-piece" value="The Moiree Bags"><i>The Moiree Bags</i></label>
+        <label class="ev-box"><input type="checkbox" id="ev-all"><i>All</i></label>
       </div>
       <div class="ev-group">
         <span class="ev-q">I am interested in</span>
-        <label class="ev-check"><input type="checkbox" name="ev-int" value="Further information">Further information</label>
-        <label class="ev-check"><input type="checkbox" name="ev-int" value="Pre-ordering a piece">Pre-ordering a piece</label>
-        <label class="ev-check"><input type="checkbox" name="ev-int" value="A private appointment">A private appointment</label>
-        <label class="ev-check"><input type="checkbox" name="ev-int" value="Bespoke services">Bespoke services</label>
+        <label class="ev-box"><input type="checkbox" name="ev-int" value="Further information"><i>Further information</i></label>
+        <label class="ev-box"><input type="checkbox" name="ev-int" value="Pre-ordering a piece"><i>Pre-ordering a piece</i></label>
+        <label class="ev-box"><input type="checkbox" name="ev-int" value="A private appointment"><i>A private appointment</i></label>
+        <label class="ev-box"><input type="checkbox" name="ev-int" value="Bespoke services"><i>Bespoke services</i></label>
       </div>
       <div class="ev-group">
         <label class="ev-q" for="ev-notes">Additional notes (optional)</label>
@@ -816,6 +819,11 @@
       <div class="eq-submit"><button id="ev-btn" type="submit">Submit</button></div>
     </form>
       <div id="ev-success">Thank you for joining us.</div>
+      <!-- Netlify reads this form at deploy time to collect the sign-ups -->
+      <form name="event-signup" data-netlify="true" netlify-honeypot="website" hidden>
+        <input name="first-name"><input name="surname"><input name="email" type="email"><input name="phone">
+        <input name="pieces"><input name="interests"><textarea name="notes"></textarea><input name="website">
+      </form>
     </div>
     <div class="ev-contact">
       <p class="ev-label">Contact</p>
@@ -974,6 +982,18 @@
   </div>
 </div>
 
+<div class="overlay" id="overlay-info" onclick="closeBg(event,'info')">
+  <div class="sheet">
+    <div class="sheet-inner">
+      <div></div>
+      <div class="sheet-content" id="info-content">
+        <!-- populated dynamically -->
+      </div>
+      <div class="sheet-close" onclick="closeSheet('info')">CLOSE</div>
+    </div>
+  </div>
+</div>
+
 <div class="overlay" id="overlay-delivery" onclick="closeBg(event,'delivery')">
   <div class="sheet">
     <div class="sheet-inner">
@@ -1121,6 +1141,14 @@ history.replaceState({ page: location.hash === '#event' ? 'event' : 'home' }, ''
 
 // ── Sheets ──
 function openSheet(name) {
+  if (name === 'info' && currentProduct) {
+    const p = currentProduct, d = pv(p, 'details');
+    const sec = (t, x) => '<div class="slabel">' + t + '</div><p>' + x + '</p>';
+    document.getElementById('info-content').innerHTML = '<h3>Product Information</h3>'
+      + sec('Material', materialText(p))
+      + (d && d.length ? sec('Details', Array.isArray(d) ? d.join('<br>') : d) : '')
+      + sec('Sizing', pv(p, 'sizing'));
+  }
   if (name === 'care') {
     const p = currentProduct;
     const el = document.getElementById('care-content');
@@ -1181,7 +1209,7 @@ function closeSheet(name) {
 }
 function closeBg(e, name) { if(e.target===e.currentTarget) closeSheet(name); }
 document.addEventListener('keydown', e=>{
-  if(e.key==='Escape') ['care','delivery','returns','enquire'].forEach(n=>{
+  if(e.key==='Escape') ['info','care','delivery','returns','enquire'].forEach(n=>{
     const o=document.getElementById('overlay-'+n);
     if(o&&o.classList.contains('open')) closeSheet(n);
   });
@@ -1225,7 +1253,6 @@ const PRODUCTS = {
     desc: 'Handcrafted from ethically sourced rosewood and set with hand-carved silver links.',
     material: 'Hand-carved Rosewood with hand-carved silver links.',
     materialFull: 'Rosewood, Sterling Silver (.925) hand-carved links.',
-    sizing: 'Petite 18cm or shorter / Regular 18cm to 21cm / Large 21cm to 25cm',
     price: '$1,200',
     note: 'Each block of wood is naturally unique and may differ slightly from the images shown.',
     imgs: ['link-bracelet-1.webp','link-bracelet-2.webp']
@@ -1235,7 +1262,6 @@ const PRODUCTS = {
     desc: 'Handcrafted from ethically sourced rosewood, set with a champagne zircon link and hand-carved silver links.',
     material: 'Hand-carved Rosewood with embedded zircon.',
     materialFull: 'Rosewood, Sterling Silver (.925) hand-carved links, Champagne Zircon.',
-    sizing: 'Petite 18cm or shorter / Regular 18cm to 21cm / Large 21cm to 25cm',
     price: '$2,220',
     note: 'Each block of wood is naturally unique and may differ slightly from the images shown. Carat weight may also vary per piece.',
     imgs: ['link-bracelet-zircon-1.webp','link-bracelet-zircon-2.webp']
@@ -1300,13 +1326,17 @@ const imgSet = (slug, n) => Array.from({ length: n }, (_, i) => 'ciy-' + slug + 
 const pendantOption = { key:'chain', label:'Chain', def:GOLD_CHAIN, choices:[GOLD_CHAIN, LEATHER_CORD, PENDANT_ONLY] };
 const pendantPrice = base => base;
 const ringOption = { key:'size', label:'Ring size', choices:['53', '54', '55'] };
-const BRACELET_SIZING = 'Petite: 12.5–14 cm<br>Regular: 14–15.5 cm<br>Large: 15.5–17 cm<br>Sizing refers to wrist circumference. Bespoke sizing available upon request.';
+const szTable = rows => '<span class="sz-table" style="grid-template-columns:repeat(' + rows[0].length + ',max-content)">'
+  + rows.map(r => r.map(c => '<span>' + c + '</span>').join('')).join('') + '</span>';
+const LINK_BRACELET_SIZING = szTable([['Petite', '18 cm or shorter'], ['Regular', '18–21 cm'], ['Large', '21–25 cm']]);
+const BRACELET_SIZING = szTable([['Petite', 'Wrist 12.5–14 cm'], ['Regular', 'Wrist 14–15.5 cm'], ['Large', 'Wrist 15.5–17 cm']])
+  + 'Sizing refers to wrist circumference. Bespoke sizing available upon request.';
+PRODUCTS['link-bracelet'].sizing = PRODUCTS['link-bracelet-zircon'].sizing = LINK_BRACELET_SIZING;
 const braceletSize = { key:'size', label:'Size', choices:['Petite', 'Regular', 'Large'] };
 
 const puddleSizing = outer => '<span class="sz-h">Outer dimensions (Regular)</span>Approx. ' + outer
   + '<span class="sz"><span class="sz-h">Inner dimensions</span>'
-  + [['Petite', '5 × 4.2', '12.5–14'], ['Regular', '5.5 × 4.5', '14–15.5'], ['Large', '6 × 5', '15.5–17']]
-      .map(([n, inner, wrist]) => '<span class="sz-row">' + n + ' — ' + inner + ' cm<span>Wrist ' + wrist + ' cm</span></span>').join('')
+  + szTable([['Petite', '5 × 4.2 cm', 'Wrist 12.5–14 cm'], ['Regular', '5.5 × 4.5 cm', 'Wrist 14–15.5 cm'], ['Large', '6 × 5 cm', 'Wrist 15.5–17 cm']])
   + '</span><span class="sz">All inner dimensions are approximate.</span><span class="sz">Bespoke sizing available upon request.</span>';
 
 function puddleBracelet(o) {
@@ -1552,7 +1582,6 @@ function enquireBespoke() {
   openSheet('enquire');
 }
 
-CIY_IDS.forEach(id => { PRODUCTS[id].preorder = true; });
 
 // ── Detail page helpers (selection state) ──
 let currentSel = {};
@@ -1630,20 +1659,14 @@ function renderDetailInfo(fresh) {
   const p = currentProduct;
   const left = document.getElementById('detail-info');
   const keep = left.scrollTop;
-  // sections the visitor opened stay open while options change
-  const opened = fresh ? [] : Array.from(left.querySelectorAll('.acc[open]')).map(x => x.dataset.acc);
-  const acc = (label, body) => `<details class="acc" data-acc="${label}"${opened.includes(label) ? ' open' : ''}><summary class="label">${label}</summary><p>${body}</p></details>`;
   const optsHTML = (p.options || []).map(o => `
     <div class="label">${o.label}</div>
     <div class="opts">${o.choices.map(c => `<span class="opt${currentSel[o.key] === c ? ' sel' : ''}" data-k="${o.key}" data-v="${c}">${c}</span>`).join('')}</div>`).join('');
-  const d = pv(p, 'details');
   left.innerHTML = `
     <div style="flex:0 0 18px"></div>
     <h3>${p.name}</h3>
     <p>${p.desc}</p>
-    ${acc('Material', materialText(p))}
-    ${d && d.length ? acc('Details', Array.isArray(d) ? d.join('<br>') : d) : ''}
-    ${acc('Sizing', pv(p, 'sizing'))}
+    <span class="detail-link info-link" onclick="openSheet('info')">Product Information</span>
     ${optsHTML ? '<div class="detail-opts">' + optsHTML + '</div>' : ''}
     <div class="price">${pv(p, 'price')}</div>
     <div class="price-vat">VAT included</div>
@@ -1779,7 +1802,7 @@ document.addEventListener('change', e => {
   else if (boxes.includes(e.target)) all.checked = boxes.every(x => x.checked);
 });
 
-// ── Event sign-up → Shopify (Netlify function), with an e-mail copy as backup ──
+// ── Event sign-up → Netlify Forms, Google Sheet, Shopify (Netlify function) and an e-mail copy ──
 function submitEvent(e) {
   e.preventDefault();
   const val = id => document.getElementById(id).value.trim();
@@ -1797,15 +1820,30 @@ function submitEvent(e) {
   const shop = fetch('/.netlify/functions/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(j => j.ok ? j : Promise.reject(j));
+  const list = fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      'form-name': 'event-signup', 'first-name': data.firstName, surname: data.lastName, email: data.email, phone: data.phone,
+      pieces: data.pieces.join('; '), interests: data.interests.join(', '), notes: data.notes, website: data.website
+    }).toString()
+  }).then(r => r.ok ? r : Promise.reject(r.status));
+  const sheet = fetch('https://script.google.com/macros/s/AKfycbwmTi7QhdotT8vrizbPOEgwEiclwbuKBDIa6_Yet_o7ZvmBY4Q2WCHEpcsT-IQd6f8/exec', {
+    method: 'POST', mode: 'no-cors',
+    body: new URLSearchParams({
+      'first-name': data.firstName, surname: data.lastName, email: data.email, phone: data.phone,
+      pieces: data.pieces.join('; '), interests: data.interests.join(', '), notes: data.notes, website: data.website
+    })
+  });
   const mail = data.website ? Promise.resolve() : emailjs.send(EJ_SERVICE, EJ_TEMPLATE, {
     product: 'EVENT SIGN-UP (newsletter)', first_name: data.firstName, last_name: data.lastName,
     email: data.email, phone: data.phone, size: '', message: `Pieces: ${data.pieces.join('; ') || '-'} | Interested in: ${data.interests.join(', ') || '-'} | Notes: ${data.notes || '-'}`
   });
 
-  Promise.allSettled([shop, mail]).then(results => {
+  Promise.allSettled([list, shop, mail, sheet]).then(results => {
     btn.textContent = 'Submit';
     btn.disabled = false;
-    if (results.every(r => r.status === 'rejected')) {
+    if (results.slice(0, 3).every(r => r.status === 'rejected')) {
       alert('Something went wrong. Please try again.');
       return;
     }
