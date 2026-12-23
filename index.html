@@ -297,13 +297,15 @@
   .opt:hover { opacity:0.8; }
   .opt.sel { opacity:1; border-bottom-color:currentColor; }
 
-  /* Sizing opens on tap */
-  .sizing { margin-bottom:14px; }
-  .detail-left .sizing summary { display:flex; align-items:center; gap:8px; width:fit-content; padding:5px 0; margin:0; cursor:pointer; list-style:none; opacity:0.7; }
-  .sizing summary::-webkit-details-marker { display:none; }
-  .sizing summary::after { content:'+'; font-size:12px; line-height:1; }
-  .sizing[open] summary::after { content:'–'; }
-  .detail-left .sizing p { margin:4px 0 0; }
+  /* Material, Details and Sizing open on tap */
+  .acc { margin-bottom:6px; }
+  .acc[open] { margin-bottom:14px; }
+  .acc + .detail-opts { margin-top:26px; }
+  .detail-left .acc summary { display:flex; align-items:center; gap:8px; width:fit-content; padding:5px 0; margin:0; cursor:pointer; list-style:none; opacity:0.7; }
+  .acc summary::-webkit-details-marker { display:none; }
+  .acc summary::after { content:'+'; font-size:12px; line-height:1; }
+  .acc[open] summary::after { content:'–'; }
+  .detail-left .acc p { margin:4px 0 0; }
   .detail-left .enquire-cta + .note { margin:44px 0 0; }
   .sz { display:block; margin-top:12px; }
   .sz-h { display:block; opacity:0.6; }
@@ -1628,24 +1630,20 @@ function renderDetailInfo(fresh) {
   const p = currentProduct;
   const left = document.getElementById('detail-info');
   const keep = left.scrollTop;
-  const openSizing = left.querySelector('.sizing');
-  const sizingOpen = !fresh && !!(openSizing && openSizing.open); // stays open while options change
+  // sections the visitor opened stay open while options change
+  const opened = fresh ? [] : Array.from(left.querySelectorAll('.acc[open]')).map(x => x.dataset.acc);
+  const acc = (label, body) => `<details class="acc" data-acc="${label}"${opened.includes(label) ? ' open' : ''}><summary class="label">${label}</summary><p>${body}</p></details>`;
   const optsHTML = (p.options || []).map(o => `
     <div class="label">${o.label}</div>
     <div class="opts">${o.choices.map(c => `<span class="opt${currentSel[o.key] === c ? ' sel' : ''}" data-k="${o.key}" data-v="${c}">${c}</span>`).join('')}</div>`).join('');
   const d = pv(p, 'details');
-  const detailsHTML = (d && d.length) ? `<div class="label">Details</div><p>${Array.isArray(d) ? d.join('<br>') : d}</p>` : '';
   left.innerHTML = `
-    <div style="flex:0.3"></div>
+    <div style="flex:0 0 18px"></div>
     <h3>${p.name}</h3>
     <p>${p.desc}</p>
-    <div class="label">Material</div>
-    <p>${materialText(p)}</p>
-    ${detailsHTML}
-    <details class="sizing"${sizingOpen ? ' open' : ''}>
-      <summary class="label">Sizing</summary>
-      <p>${pv(p, 'sizing')}</p>
-    </details>
+    ${acc('Material', materialText(p))}
+    ${d && d.length ? acc('Details', Array.isArray(d) ? d.join('<br>') : d) : ''}
+    ${acc('Sizing', pv(p, 'sizing'))}
     ${optsHTML ? '<div class="detail-opts">' + optsHTML + '</div>' : ''}
     <div class="price">${pv(p, 'price')}</div>
     <div class="price-vat">VAT included</div>
