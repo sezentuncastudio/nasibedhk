@@ -644,6 +644,11 @@
       <div class="eq-submit"><button id="ev-btn" type="submit">Submit</button></div>
     </form>
       <div id="ev-success">Thank you for joining us.</div>
+      <!-- Netlify reads this form at deploy time to collect the sign-ups -->
+      <form name="event-signup" data-netlify="true" netlify-honeypot="website" hidden>
+        <input name="first-name"><input name="surname"><input name="email" type="email"><input name="phone">
+        <input name="pieces"><input name="interests"><textarea name="notes"></textarea><input name="website">
+      </form>
     </div>
     <div class="ev-contact">
       <p class="ev-label">Contact</p>
@@ -1225,7 +1230,7 @@ document.addEventListener('change', e => {
   else if (boxes.includes(e.target)) all.checked = boxes.every(x => x.checked);
 });
 
-// ── Event sign-up → Shopify (Netlify function), with an e-mail copy as backup ──
+// ── Event sign-up → Netlify Forms, plus Shopify (Netlify function) and an e-mail copy ──
 function submitEvent(e) {
   e.preventDefault();
   const val = id => document.getElementById(id).value.trim();
@@ -1243,12 +1248,20 @@ function submitEvent(e) {
   const shop = fetch('/.netlify/functions/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
     .then(r => r.ok ? r.json() : Promise.reject(r.status))
     .then(j => j.ok ? j : Promise.reject(j));
+  const list = fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      'form-name': 'event-signup', 'first-name': data.firstName, surname: data.lastName, email: data.email, phone: data.phone,
+      pieces: data.pieces.join('; '), interests: data.interests.join(', '), notes: data.notes, website: data.website
+    }).toString()
+  }).then(r => r.ok ? r : Promise.reject(r.status));
   const mail = data.website ? Promise.resolve() : emailjs.send(EJ_SERVICE, EJ_TEMPLATE, {
     product: 'EVENT SIGN-UP (newsletter)', first_name: data.firstName, last_name: data.lastName,
     email: data.email, phone: data.phone, size: '', message: `Pieces: ${data.pieces.join('; ') || '-'} | Interested in: ${data.interests.join(', ') || '-'} | Notes: ${data.notes || '-'}`
   });
 
-  Promise.allSettled([shop, mail]).then(results => {
+  Promise.allSettled([list, shop, mail]).then(results => {
     btn.textContent = 'Submit';
     btn.disabled = false;
     if (results.every(r => r.status === 'rejected')) {
