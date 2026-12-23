@@ -1230,7 +1230,7 @@ document.addEventListener('change', e => {
   else if (boxes.includes(e.target)) all.checked = boxes.every(x => x.checked);
 });
 
-// ── Event sign-up → Netlify Forms, plus Shopify (Netlify function) and an e-mail copy ──
+// ── Event sign-up → Netlify Forms, Google Sheet, Shopify (Netlify function) and an e-mail copy ──
 function submitEvent(e) {
   e.preventDefault();
   const val = id => document.getElementById(id).value.trim();
@@ -1256,15 +1256,22 @@ function submitEvent(e) {
       pieces: data.pieces.join('; '), interests: data.interests.join(', '), notes: data.notes, website: data.website
     }).toString()
   }).then(r => r.ok ? r : Promise.reject(r.status));
+  const sheet = fetch('https://script.google.com/macros/s/AKfycbwmTi7QhdotT8vrizbPOEgwEiclwbuKBDIa6_Yet_o7ZvmBY4Q2WCHEpcsT-IQd6f8/exec', {
+    method: 'POST', mode: 'no-cors',
+    body: new URLSearchParams({
+      'first-name': data.firstName, surname: data.lastName, email: data.email, phone: data.phone,
+      pieces: data.pieces.join('; '), interests: data.interests.join(', '), notes: data.notes, website: data.website
+    })
+  });
   const mail = data.website ? Promise.resolve() : emailjs.send(EJ_SERVICE, EJ_TEMPLATE, {
     product: 'EVENT SIGN-UP (newsletter)', first_name: data.firstName, last_name: data.lastName,
     email: data.email, phone: data.phone, size: '', message: `Pieces: ${data.pieces.join('; ') || '-'} | Interested in: ${data.interests.join(', ') || '-'} | Notes: ${data.notes || '-'}`
   });
 
-  Promise.allSettled([list, shop, mail]).then(results => {
+  Promise.allSettled([list, shop, mail, sheet]).then(results => {
     btn.textContent = 'Submit';
     btn.disabled = false;
-    if (results.every(r => r.status === 'rejected')) {
+    if (results.slice(0, 3).every(r => r.status === 'rejected')) {
       alert('Something went wrong. Please try again.');
       return;
     }
