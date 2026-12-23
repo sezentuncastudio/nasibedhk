@@ -448,11 +448,13 @@
   .ev-sheet .eq-field input { font-size:16px; letter-spacing:0.05em; }
   .ev-group { grid-column:1/-1; margin:14px 0 10px; }
   .ev-q { display:block; font-size:12.4px; margin-bottom:12px; }
-  .ev-check { display:flex; align-items:center; gap:12px; font-size:12.4px; padding:6px 0; cursor:pointer; }
-  .ev-check input { -webkit-appearance:none; appearance:none; flex:none; width:15px; height:15px; margin:0; border:0.5px solid var(--brown); cursor:pointer; }
-  .ev-check input:checked { background:var(--brown); box-shadow:inset 0 0 0 3px #fff; }
   #ev-notes::placeholder { color:rgba(124,105,94,0.45); font-size:12.4px; }
   #ev-notes { width:100%; background:transparent; border:none; border-bottom:0.5px solid rgba(124,105,94,0.25); outline:none; resize:vertical; font-family:'Inter',sans-serif; font-size:16px; color:var(--brown); }
+  .ev-box { display:inline-block; margin:0 6px 8px 0; cursor:pointer; }
+  .ev-box input { position:absolute; opacity:0; }
+  .ev-box i { display:inline-block; font-style:normal; font-size:12.4px; padding:7px 12px; border:0.5px solid rgba(124,105,94,0.35); }
+  .ev-box input:checked + i { background:var(--brown); color:#fff; }
+  .ev-box input:focus-visible + i { outline:1px solid var(--brown); outline-offset:2px; }
   .event-consent { grid-column:1/-1; font-size:10.6px; line-height:1.7; margin:0; }
   .event-hp { position:absolute; left:-9999px; }
   .ev-sheet .eq-submit { justify-content:flex-start; margin-top:30px; }
@@ -622,16 +624,16 @@
       <div class="eq-field full"><input id="ev-phone" type="tel" placeholder="Phone" autocomplete="off" required></div>
       <div class="ev-group">
         <span class="ev-q">Pieces of interest</span>
-        <label class="ev-check"><input type="checkbox" name="ev-piece" value="Jewellery">Jewellery</label>
-        <label class="ev-check"><input type="checkbox" name="ev-piece" value="The Moiree Bags">The Moiree Bags</label>
-        <label class="ev-check"><input type="checkbox" id="ev-all">All</label>
+        <label class="ev-box"><input type="checkbox" name="ev-piece" value="Jewellery"><i>Jewellery</i></label>
+        <label class="ev-box"><input type="checkbox" name="ev-piece" value="The Moiree Bags"><i>The Moiree Bags</i></label>
+        <label class="ev-box"><input type="checkbox" id="ev-all"><i>All</i></label>
       </div>
       <div class="ev-group">
         <span class="ev-q">I am interested in</span>
-        <label class="ev-check"><input type="checkbox" name="ev-int" value="Further information">Further information</label>
-        <label class="ev-check"><input type="checkbox" name="ev-int" value="Pre-ordering a piece">Pre-ordering a piece</label>
-        <label class="ev-check"><input type="checkbox" name="ev-int" value="A private appointment">A private appointment</label>
-        <label class="ev-check"><input type="checkbox" name="ev-int" value="Bespoke services">Bespoke services</label>
+        <label class="ev-box"><input type="checkbox" name="ev-int" value="Further information"><i>Further information</i></label>
+        <label class="ev-box"><input type="checkbox" name="ev-int" value="Pre-ordering a piece"><i>Pre-ordering a piece</i></label>
+        <label class="ev-box"><input type="checkbox" name="ev-int" value="A private appointment"><i>A private appointment</i></label>
+        <label class="ev-box"><input type="checkbox" name="ev-int" value="Bespoke services"><i>Bespoke services</i></label>
       </div>
       <div class="ev-group">
         <label class="ev-q" for="ev-notes">Additional notes (optional)</label>
