@@ -10,9 +10,13 @@ async function getToken() {
   const r = await fetch(`https://${SHOP}/admin/oauth/access_token`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ grant_type: 'client_credentials', client_id: process.env.SHOPIFY_CLIENT_ID, client_secret: process.env.SHOPIFY_CLIENT_SECRET })
+    body: new URLSearchParams({ grant_type: 'client_credentials', client_id: (process.env.SHOPIFY_CLIENT_ID || '').trim(), client_secret: (process.env.SHOPIFY_CLIENT_SECRET || '').trim() })
   });
-  if (!r.ok) throw new Error('token ' + r.status);
+  if (!r.ok) {
+    // Shopify names the reason in the page or JSON it sends back; no keys are included.
+    const why = (await r.text()).replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    throw new Error('token ' + r.status + ' ' + why.slice(0, 300));
+  }
   return (await r.json()).access_token;
 }
 
